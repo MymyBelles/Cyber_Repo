@@ -1,0 +1,23 @@
+# Fichiers macOS
+.DS_Store
+
+# Configuration locale VS Code
+.vscode/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Exécutables Go
+/cyberrepo
+/Cyber_Repo
+*.exe
+*.test
+
+# Fichiers temporaires
+*.tmp
+*.log
+
+# Rapports de couverture des tests
+coverage.out
