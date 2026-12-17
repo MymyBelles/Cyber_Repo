@@ -1,0 +1,70 @@
+
+{{define "index"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberRepo - Accueil</title>
+</head>
+
+<body>
+
+    {{template "header" .}}
+
+    <main class="main-content">
+
+        <section class="hero">
+            <p class="hero-label">SECURITY INTELLIGENCE LIBRARY</p>
+
+            <h1>Explore. Apprends. Sécurise.</h1>
+
+            <p>
+                Découvre les ressources open source de cybersécurité
+                et développe tes connaissances grâce aux projets OWASP.
+            </p>
+
+            <a href="/catalogue" class="btn-primary">
+                Explorer le catalogue
+            </a>
+        </section>
+
+        <section class="features">
+            <h2>Découvrir CyberRepo</h2>
+
+            <div class="features-grid">
+
+                <article class="feature-card">
+                    <h3>Catalogue</h3>
+                    <p>Explore les projets open source de cybersécurité.</p>
+                    <a href="/catalogue">Voir le catalogue</a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Recherche</h3>
+                    <p>Trouve rapidement les ressources qui t'intéressent.</p>
+                    <a href="/recherche">Rechercher</a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Favoris</h3>
+                    <p>Enregistre et retrouve les ressources favorites.</p>
+                    <a href="/favoris">Voir les favoris</a>
+                </article>
+
+                <article class="feature-card">
+                    <h3>À propos</h3>
+                    <p>Découvre le projet CyberRepo et ses technologies.</p>
+                    <a href="/a-propos">En savoir plus</a>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    {{template "footer" .}}
+
+</body>
+</html>
+{{end}}
