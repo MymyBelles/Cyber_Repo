@@ -17,9 +17,14 @@ var githubClient = &http.Client{
 }
 
 func fetchGitHub(endpoint string, target any) error {
+	if err := checkRateLimit(); err != nil {
+		return err
+	}
+
 	url := GitHubAPIURL + endpoint
 
 	req, err := http.NewRequest(http.MethodGet, url, nil)
+
 	if err != nil {
 		return fmt.Errorf("erreur de création de la requête : %w", err)
 	}
@@ -28,6 +33,7 @@ func fetchGitHub(endpoint string, target any) error {
 	req.Header.Set("User-Agent", "CyberRepo")
 
 	resp, err := githubClient.Do(req)
+
 	if err != nil {
 		return fmt.Errorf("erreur de connexion à GitHub : %w", err)
 	}
@@ -35,10 +41,26 @@ func fetchGitHub(endpoint string, target any) error {
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("erreur API GitHub : HTTP %d", resp.StatusCode)
+		apiError := newGitHubAPIErrorWithHeaders(
+			resp.StatusCode,
+			resp.Header,
+		)
+
+		if apiError.RateLimitExceeded {
+			blockRateLimit(apiError.RateLimit)
+		}
+
+		return apiError
+	}
+
+	rateLimit := parseRateLimit(resp.Header)
+
+	if rateLimit.Remaining == 0 {
+		blockRateLimit(rateLimit)
 	}
 
 	err = json.NewDecoder(resp.Body).Decode(target)
+
 	if err != nil {
 		return fmt.Errorf("erreur de décodage JSON : %w", err)
 	}
@@ -62,6 +84,7 @@ func GetRepositories(org string) ([]models.Repository, error) {
 		)
 
 		err := fetchGitHub(endpoint, &pageRepositories)
+
 		if err != nil {
 			return nil, err
 		}
@@ -86,6 +109,7 @@ func GetRepository(owner string, repo string) (models.Repository, error) {
 	)
 
 	err := fetchGitHub(endpoint, &repository)
+
 	if err != nil {
 		return models.Repository{}, err
 	}
@@ -103,6 +127,7 @@ func GetLanguages(owner string, repo string) (map[string]int, error) {
 	)
 
 	err := fetchGitHub(endpoint, &languages)
+
 	if err != nil {
 		return nil, err
 	}
