@@ -49,14 +49,28 @@ func fetchGitHub(endpoint string, target any) error {
 func GetRepositories(org string) ([]models.Repository, error) {
 	var repositories []models.Repository
 
-	endpoint := fmt.Sprintf(
-		"/orgs/%s/repos?per_page=100",
-		url.PathEscape(org),
-	)
+	const perPage = 100
 
-	err := fetchGitHub(endpoint, &repositories)
-	if err != nil {
-		return nil, err
+	for page := 1; ; page++ {
+		var pageRepositories []models.Repository
+
+		endpoint := fmt.Sprintf(
+			"/orgs/%s/repos?per_page=%d&page=%d",
+			url.PathEscape(org),
+			perPage,
+			page,
+		)
+
+		err := fetchGitHub(endpoint, &pageRepositories)
+		if err != nil {
+			return nil, err
+		}
+
+		repositories = append(repositories, pageRepositories...)
+
+		if len(pageRepositories) < perPage {
+			break
+		}
 	}
 
 	return repositories, nil
