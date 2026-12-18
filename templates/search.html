@@ -1,0 +1,143 @@
+
+{{define "search"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recherche | CyberRepo</title>
+</head>
+<body>
+
+    {{template "header" .}}
+
+    <main class="search-page">
+
+        <section class="search-intro">
+
+            <p>REPOSITORY SEARCH</p>
+
+            <h1>Rechercher un projet</h1>
+
+            <p>
+                Recherche des projets de cybersécurité
+                par leur nom ou leur description.
+            </p>
+
+            <form action="/recherche" method="GET">
+
+                <label for="query">
+                    Mot-clé
+                </label>
+
+                <input
+                    type="search"
+                    id="query"
+                    name="q"
+                    value="{{.Query}}"
+                    placeholder="Exemple : SQL, scanner, web..."
+                >
+
+                <button type="submit">
+                    Rechercher
+                </button>
+
+                <a href="/recherche">
+                    Réinitialiser
+                </a>
+
+            </form>
+
+        </section>
+
+        <section class="search-results">
+
+            <h2>Résultats de recherche</h2>
+
+            {{if .Query}}
+                <p>
+                    Recherche : <strong>{{.Query}}</strong>
+                </p>
+            {{end}}
+
+            <p>
+                <strong>{{len .Repositories}}</strong>
+                résultat(s) sur {{.TotalRepositories}} projets
+            </p>
+
+            <div class="repository-grid">
+
+                {{range .Repositories}}
+
+                <article class="repository-card">
+
+                    <h2>{{.Name}}</h2>
+
+                    <p>{{.FullName}}</p>
+
+                    {{if .Description}}
+                        <p>{{.Description}}</p>
+                    {{else}}
+                        <p>Aucune description disponible.</p>
+                    {{end}}
+
+                    <p>
+                        <strong>Langage :</strong>
+                        {{if .Language}}
+                            {{.Language}}
+                        {{else}}
+                            Non renseigné
+                        {{end}}
+                    </p>
+
+                    <p>
+                        <strong>Étoiles :</strong>
+                        {{.StargazersCount}}
+                    </p>
+
+                    <p>
+                        <strong>Forks :</strong>
+                        {{.ForksCount}}
+                    </p>
+
+                    <p>
+                        <strong>Statut :</strong>
+                        {{if .Archived}}
+                            Archivé
+                        {{else}}
+                            Non archivé
+                        {{end}}
+                    </p>
+
+                    <a href="/projet/{{.Owner.Login}}/{{.Name}}">
+                        Voir la fiche détaillée
+                    </a>
+
+                    <a href="{{.HTMLURL}}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Voir sur GitHub
+                    </a>
+
+                </article>
+
+                {{else}}
+
+                    <p>Aucun projet ne correspond à ta recherche.</p>
+
+                    <p>Essaie un autre mot-clé.</p>
+
+                {{end}}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    {{template "footer" .}}
+
+</body>
+</html>
+{{end}}
