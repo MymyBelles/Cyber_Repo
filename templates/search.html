@@ -99,6 +99,29 @@
 
                 </fieldset>
 
+                <label for="perPage">
+                    Projets par page
+                </label>
+
+                <select id="perPage" name="perPage">
+
+                    <option value="10"
+                        {{if eq .PerPage 10}}selected{{end}}>
+                        10
+                    </option>
+
+                    <option value="20"
+                        {{if eq .PerPage 20}}selected{{end}}>
+                        20
+                    </option>
+
+                    <option value="30"
+                        {{if eq .PerPage 30}}selected{{end}}>
+                        30
+                    </option>
+
+                </select>
+
                 <button type="submit">
                     Rechercher
                 </button>
@@ -122,9 +145,11 @@
             {{end}}
 
             <p>
-                <strong>{{len .Repositories}}</strong>
+                <strong>{{.TotalItems}}</strong>
                 résultat(s) sur {{.TotalRepositories}} projets
             </p>
+
+            {{template "pagination" .PageData}}
 
             <div class="repository-grid">
 
@@ -191,6 +216,8 @@
                 {{end}}
 
             </div>
+
+            {{template "pagination" .PageData}}
 
         </section>
 

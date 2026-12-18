@@ -1,0 +1,45 @@
+
+{{define "pagination"}}
+
+    {{if .TotalItems}}
+
+        <nav class="pagination" aria-label="Pagination">
+
+            <p>
+                Projets {{.StartItem}} à {{.EndItem}}
+                sur {{.TotalItems}}
+            </p>
+
+            {{if .HasPrevious}}
+
+                <a href="{{.FirstURL}}">
+                    Première page
+                </a>
+
+                <a href="{{.PreviousURL}}">
+                    Précédente
+                </a>
+
+            {{end}}
+
+            <strong>
+                Page {{.CurrentPage}} / {{.TotalPages}}
+            </strong>
+
+            {{if .HasNext}}
+
+                <a href="{{.NextURL}}">
+                    Suivante
+                </a>
+
+                <a href="{{.LastURL}}">
+                    Dernière page
+                </a>
+
+            {{end}}
+
+        </nav>
+
+    {{end}}
+
+{{end}}

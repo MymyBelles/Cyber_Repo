@@ -26,11 +26,44 @@
             </p>
 
             <p>
-                <strong>{{len .Repositories}}</strong>
+                <strong>{{.TotalItems}}</strong>
                 projets disponibles
             </p>
 
+            <form action="/catalogue" method="GET">
+
+                <label for="perPage">
+                    Projets par page
+                </label>
+
+                <select id="perPage" name="perPage">
+
+                    <option value="10"
+                        {{if eq .PerPage 10}}selected{{end}}>
+                        10
+                    </option>
+
+                    <option value="20"
+                        {{if eq .PerPage 20}}selected{{end}}>
+                        20
+                    </option>
+
+                    <option value="30"
+                        {{if eq .PerPage 30}}selected{{end}}>
+                        30
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Appliquer
+                </button>
+
+            </form>
+
         </section>
+
+        {{template "pagination" .PageData}}
 
         <section class="repository-grid">
 
@@ -90,11 +123,13 @@
 
             {{else}}
 
-            <p>Aucun projet disponible.</p>
+                <p>Aucun projet disponible.</p>
 
             {{end}}
 
         </section>
+
+        {{template "pagination" .PageData}}
 
     </main>
 

@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"net/url"
 	"sort"
 	"strconv"
 	"strings"
@@ -14,8 +15,17 @@ import (
 	"github.com/MymyBelles/Cyber_Repo/services"
 )
 
+type PageData struct {
+	services.PaginationResult
+
+	FirstURL    string
+	PreviousURL string
+	NextURL     string
+	LastURL     string
+}
+
 type CatalogueData struct {
-	Repositories []models.Repository
+	PageData
 }
 
 type DetailData struct {
@@ -24,8 +34,9 @@ type DetailData struct {
 }
 
 type SearchData struct {
+	PageData
+
 	Query              string
-	Repositories       []models.Repository
 	TotalRepositories  int
 	Filters            services.RepositoryFilters
 	AvailableLanguages []string
@@ -57,7 +68,74 @@ func getAvailableLanguages(
 	return languages
 }
 
+func getPaginationParameters(
+	r *http.Request,
+) (int, int) {
+
+	page, err := strconv.Atoi(
+		r.URL.Query().Get("page"),
+	)
+
+	if err != nil {
+		page = 1
+	}
+
+	perPage, err := strconv.Atoi(
+		r.URL.Query().Get("perPage"),
+	)
+
+	if err != nil {
+		perPage = 20
+	}
+
+	return page, perPage
+}
+
+func buildPageData(
+	result services.PaginationResult,
+	path string,
+	parameters url.Values,
+) PageData {
+
+	buildURL := func(page int) string {
+
+		parameters.Set(
+			"page",
+			strconv.Itoa(page),
+		)
+
+		parameters.Set(
+			"perPage",
+			strconv.Itoa(result.PerPage),
+		)
+
+		return path + "?" + parameters.Encode()
+	}
+
+	data := PageData{
+		PaginationResult: result,
+	}
+
+	if result.TotalPages > 0 {
+
+		data.FirstURL = buildURL(1)
+
+		data.LastURL = buildURL(result.TotalPages)
+	}
+
+	if result.HasPrevious {
+		data.PreviousURL = buildURL(result.PreviousPage)
+	}
+
+	if result.HasNext {
+		data.NextURL = buildURL(result.NextPage)
+	}
+
+	return data
+}
+
 func main() {
+
 	templates, err := template.ParseGlob("templates/*.html")
 
 	if err != nil {
@@ -65,14 +143,21 @@ func main() {
 	}
 
 	http.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+
 		var buffer bytes.Buffer
 
 		err := templates.ExecuteTemplate(&buffer, "index", nil)
 
 		if err != nil {
+
 			log.Println("Erreur de rendu de l'accueil :", err)
 
-			http.Error(w, "Erreur interne du serveur", http.StatusInternalServerError)
+			http.Error(
+				w,
+				"Erreur interne du serveur",
+				http.StatusInternalServerError,
+			)
+
 			return
 		}
 
@@ -82,9 +167,11 @@ func main() {
 	})
 
 	http.HandleFunc("GET /catalogue", func(w http.ResponseWriter, r *http.Request) {
+
 		repositories, err := services.GetCachedRepositories("OWASP")
 
 		if err != nil {
+
 			log.Println("Erreur de récupération des dépôts :", err)
 
 			http.Error(
@@ -96,15 +183,32 @@ func main() {
 			return
 		}
 
+		page, perPage := getPaginationParameters(r)
+
+		pagination := services.PaginateRepositories(
+			repositories,
+			page,
+			perPage,
+		)
+
 		data := CatalogueData{
-			Repositories: repositories,
+			PageData: buildPageData(
+				pagination,
+				"/catalogue",
+				url.Values{},
+			),
 		}
 
 		var buffer bytes.Buffer
 
-		err = templates.ExecuteTemplate(&buffer, "catalogue", data)
+		err = templates.ExecuteTemplate(
+			&buffer,
+			"catalogue",
+			data,
+		)
 
 		if err != nil {
+
 			log.Println("Erreur de rendu du catalogue :", err)
 
 			http.Error(
@@ -122,12 +226,14 @@ func main() {
 	})
 
 	http.HandleFunc("GET /projet/{owner}/{repo}", func(w http.ResponseWriter, r *http.Request) {
+
 		owner := r.PathValue("owner")
 		repo := r.PathValue("repo")
 
 		repository, err := services.GetRepository(owner, repo)
 
 		if err != nil {
+
 			log.Println("Erreur de récupération du projet :", err)
 
 			var apiError *services.GitHubAPIError
@@ -156,6 +262,7 @@ func main() {
 		languages, err := services.GetLanguages(owner, repo)
 
 		if err != nil {
+
 			log.Println("Erreur de récupération des langages :", err)
 
 			http.Error(
@@ -174,9 +281,14 @@ func main() {
 
 		var buffer bytes.Buffer
 
-		err = templates.ExecuteTemplate(&buffer, "detail", data)
+		err = templates.ExecuteTemplate(
+			&buffer,
+			"detail",
+			data,
+		)
 
 		if err != nil {
+
 			log.Println("Erreur de rendu du projet :", err)
 
 			http.Error(
@@ -195,7 +307,9 @@ func main() {
 
 	http.HandleFunc("GET /recherche", func(w http.ResponseWriter, r *http.Request) {
 
-		query := strings.TrimSpace(r.URL.Query().Get("q"))
+		query := strings.TrimSpace(
+			r.URL.Query().Get("q"),
+		)
 
 		language := strings.TrimSpace(
 			r.URL.Query().Get("language"),
@@ -224,6 +338,7 @@ func main() {
 		repositories, err := services.GetCachedRepositories("OWASP")
 
 		if err != nil {
+
 			log.Println("Erreur de récupération des dépôts :", err)
 
 			http.Error(
@@ -245,9 +360,29 @@ func main() {
 			filters,
 		)
 
+		page, perPage := getPaginationParameters(r)
+
+		pagination := services.PaginateRepositories(
+			results,
+			page,
+			perPage,
+		)
+
+		parameters := url.Values{}
+
+		parameters.Set("q", query)
+		parameters.Set("language", language)
+		parameters.Set("stars", strconv.Itoa(minStars))
+		parameters.Set("status", status)
+
 		data := SearchData{
+			PageData: buildPageData(
+				pagination,
+				"/recherche",
+				parameters,
+			),
+
 			Query:              query,
-			Repositories:       results,
 			TotalRepositories:  len(repositories),
 			Filters:            filters,
 			AvailableLanguages: getAvailableLanguages(repositories),
@@ -255,9 +390,14 @@ func main() {
 
 		var buffer bytes.Buffer
 
-		err = templates.ExecuteTemplate(&buffer, "search", data)
+		err = templates.ExecuteTemplate(
+			&buffer,
+			"search",
+			data,
+		)
 
 		if err != nil {
+
 			log.Println("Erreur de rendu de la recherche :", err)
 
 			http.Error(
