@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"errors"
 	"html/template"
 	"log"
 	"net/http"
@@ -12,6 +13,11 @@ import (
 
 type CatalogueData struct {
 	Repositories []models.Repository
+}
+
+type DetailData struct {
+	Repository models.Repository
+	Languages  map[string]int
 }
 
 func main() {
@@ -28,6 +34,7 @@ func main() {
 
 		if err != nil {
 			log.Println("Erreur de rendu de l'accueil :", err)
+
 			http.Error(w, "Erreur interne du serveur", http.StatusInternalServerError)
 			return
 		}
@@ -62,6 +69,78 @@ func main() {
 
 		if err != nil {
 			log.Println("Erreur de rendu du catalogue :", err)
+
+			http.Error(
+				w,
+				"Erreur interne du serveur",
+				http.StatusInternalServerError,
+			)
+
+			return
+		}
+
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+
+		buffer.WriteTo(w)
+	})
+
+	http.HandleFunc("GET /projet/{owner}/{repo}", func(w http.ResponseWriter, r *http.Request) {
+		owner := r.PathValue("owner")
+		repo := r.PathValue("repo")
+
+		repository, err := services.GetRepository(owner, repo)
+
+		if err != nil {
+			log.Println("Erreur de récupération du projet :", err)
+
+			var apiError *services.GitHubAPIError
+
+			if errors.As(err, &apiError) &&
+				apiError.StatusCode == http.StatusNotFound {
+
+				http.Error(
+					w,
+					"Projet introuvable.",
+					http.StatusNotFound,
+				)
+
+				return
+			}
+
+			http.Error(
+				w,
+				"Le projet est temporairement indisponible.",
+				http.StatusServiceUnavailable,
+			)
+
+			return
+		}
+
+		languages, err := services.GetLanguages(owner, repo)
+
+		if err != nil {
+			log.Println("Erreur de récupération des langages :", err)
+
+			http.Error(
+				w,
+				"Les langages du projet sont temporairement indisponibles.",
+				http.StatusServiceUnavailable,
+			)
+
+			return
+		}
+
+		data := DetailData{
+			Repository: repository,
+			Languages:  languages,
+		}
+
+		var buffer bytes.Buffer
+
+		err = templates.ExecuteTemplate(&buffer, "detail", data)
+
+		if err != nil {
+			log.Println("Erreur de rendu du projet :", err)
 
 			http.Error(
 				w,
