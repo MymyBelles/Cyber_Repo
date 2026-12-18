@@ -27,9 +27,7 @@
 
             <form action="/recherche" method="GET">
 
-                <label for="query">
-                    Mot-clé
-                </label>
+                <label for="query">Mot-clé</label>
 
                 <input
                     type="search"
@@ -38,6 +36,68 @@
                     value="{{.Query}}"
                     placeholder="Exemple : SQL, scanner, web..."
                 >
+
+                <fieldset class="search-filters">
+
+                    <legend>Filtres avancés</legend>
+
+                    <label for="language">
+                        Langage de programmation
+                    </label>
+
+                    <select id="language" name="language">
+
+                        <option value="">
+                            Tous les langages
+                        </option>
+
+                        {{range .AvailableLanguages}}
+
+                            <option value="{{.}}"
+                                {{if eq . $.Filters.Language}}selected{{end}}>
+                                {{.}}
+                            </option>
+
+                        {{end}}
+
+                    </select>
+
+                    <label for="stars">
+                        Nombre minimum d'étoiles
+                    </label>
+
+                    <input
+                        type="number"
+                        id="stars"
+                        name="stars"
+                        min="0"
+                        value="{{.Filters.MinStars}}"
+                    >
+
+                    <label for="status">
+                        Statut d'archivage
+                    </label>
+
+                    <select id="status" name="status">
+
+                        <option value=""
+                            {{if eq .Filters.Status ""}}selected{{end}}>
+                            Tous les projets
+                        </option>
+
+                        <option value="active"
+                            {{if eq .Filters.Status "active"}}selected{{end}}>
+                            Non archivés
+                        </option>
+
+                        <option value="archived"
+                            {{if eq .Filters.Status "archived"}}selected{{end}}>
+                            Archivés
+                        </option>
+
+                    </select>
+
+                </fieldset>
 
                 <button type="submit">
                     Rechercher
@@ -126,7 +186,7 @@
 
                     <p>Aucun projet ne correspond à ta recherche.</p>
 
-                    <p>Essaie un autre mot-clé.</p>
+                    <p>Essaie un autre mot-clé ou modifie les filtres.</p>
 
                 {{end}}
 
