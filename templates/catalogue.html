@@ -1,0 +1,101 @@
+
+{{define "catalogue"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Catalogue | CyberRepo</title>
+</head>
+<body>
+
+    {{template "header" .}}
+
+    <main class="catalogue-page">
+
+        <section class="catalogue-intro">
+
+            <p>OPEN SOURCE INTELLIGENCE</p>
+
+            <h1>Catalogue des projets</h1>
+
+            <p>
+                Explore les projets open source de cybersécurité
+                de l'organisation OWASP.
+            </p>
+
+            <p>
+                <strong>{{len .Repositories}}</strong>
+                projets disponibles
+            </p>
+
+        </section>
+
+        <section class="repository-grid">
+
+            {{range .Repositories}}
+
+            <article class="repository-card">
+
+                <h2>{{.Name}}</h2>
+
+                <p>{{.FullName}}</p>
+
+                {{if .Description}}
+                    <p>{{.Description}}</p>
+                {{else}}
+                    <p>Aucune description disponible.</p>
+                {{end}}
+
+                <p>
+                    <strong>Langage :</strong>
+                    {{if .Language}}
+                        {{.Language}}
+                    {{else}}
+                        Non renseigné
+                    {{end}}
+                </p>
+
+                <p>
+                    <strong>Étoiles :</strong>
+                    {{.StargazersCount}}
+                </p>
+
+                <p>
+                    <strong>Forks :</strong>
+                    {{.ForksCount}}
+                </p>
+
+                <p>
+                    <strong>Statut :</strong>
+                    {{if .Archived}}
+                        Archivé
+                    {{else}}
+                        Non archivé
+                    {{end}}
+                </p>
+
+                <a href="{{.HTMLURL}}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Voir sur GitHub
+                </a>
+
+            </article>
+
+            {{else}}
+
+            <p>Aucun projet disponible.</p>
+
+            {{end}}
+
+        </section>
+
+    </main>
+
+    {{template "footer" .}}
+
+</body>
+</html>
+{{end}}
