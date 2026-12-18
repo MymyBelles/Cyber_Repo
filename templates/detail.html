@@ -1,0 +1,150 @@
+
+{{define "detail"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{.Repository.Name}} | CyberRepo</title>
+</head>
+<body>
+
+    {{template "header" .}}
+
+    <main class="detail-page">
+
+        <a href="/catalogue">
+            Retour au catalogue
+        </a>
+
+        <section class="repository-intro">
+
+            <p>REPOSITORY INTELLIGENCE</p>
+
+            <h1>{{.Repository.Name}}</h1>
+
+            <p>{{.Repository.FullName}}</p>
+
+            {{if .Repository.Description}}
+                <p>{{.Repository.Description}}</p>
+            {{else}}
+                <p>Aucune description disponible.</p>
+            {{end}}
+
+            <a href="{{.Repository.HTMLURL}}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Consulter le projet sur GitHub
+            </a>
+
+        </section>
+
+        <section class="repository-statistics">
+
+            <h2>Statistiques du projet</h2>
+
+            <p>
+                <strong>Étoiles :</strong>
+                {{.Repository.StargazersCount}}
+            </p>
+
+            <p>
+                <strong>Forks :</strong>
+                {{.Repository.ForksCount}}
+            </p>
+
+            <p>
+                <strong>Issues ouvertes :</strong>
+                {{.Repository.OpenIssuesCount}}
+            </p>
+
+        </section>
+
+        <section class="repository-information">
+
+            <h2>Informations générales</h2>
+
+            <p>
+                <strong>Organisation :</strong>
+                {{.Repository.Owner.Login}}
+            </p>
+
+            <p>
+                <strong>Langage principal :</strong>
+                {{if .Repository.Language}}
+                    {{.Repository.Language}}
+                {{else}}
+                    Non renseigné
+                {{end}}
+            </p>
+
+            <p>
+                <strong>Licence :</strong>
+                {{if .Repository.License}}
+                    {{.Repository.License.Name}}
+                {{else}}
+                    Non renseignée
+                {{end}}
+            </p>
+
+            <p>
+                <strong>Statut :</strong>
+                {{if .Repository.Archived}}
+                    Archivé
+                {{else}}
+                    Non archivé
+                {{end}}
+            </p>
+
+            <p>
+                <strong>Date de création :</strong>
+                {{.Repository.CreatedAt}}
+            </p>
+
+            <p>
+                <strong>Dernière mise à jour :</strong>
+                {{.Repository.UpdatedAt}}
+            </p>
+
+        </section>
+
+        <section class="repository-languages">
+
+            <h2>Langages de programmation</h2>
+
+            {{if .Languages}}
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Langage</th>
+                            <th>Nombre d'octets</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {{range $language, $bytes := .Languages}}
+                            <tr>
+                                <td>{{$language}}</td>
+                                <td>{{$bytes}}</td>
+                            </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+
+            {{else}}
+
+                <p>Aucune donnée de langage disponible.</p>
+
+            {{end}}
+
+        </section>
+
+    </main>
+
+    {{template "footer" .}}
+
+</body>
+</html>
+{{end}}
