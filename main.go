@@ -6,6 +6,8 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/MymyBelles/Cyber_Repo/models"
@@ -22,9 +24,37 @@ type DetailData struct {
 }
 
 type SearchData struct {
-	Query             string
-	Repositories      []models.Repository
-	TotalRepositories int
+	Query              string
+	Repositories       []models.Repository
+	TotalRepositories  int
+	Filters            services.RepositoryFilters
+	AvailableLanguages []string
+}
+
+func getAvailableLanguages(
+	repositories []models.Repository,
+) []string {
+
+	uniqueLanguages := make(map[string]bool)
+
+	for _, repository := range repositories {
+
+		language := strings.TrimSpace(repository.Language)
+
+		if language != "" {
+			uniqueLanguages[language] = true
+		}
+	}
+
+	languages := make([]string, 0)
+
+	for language := range uniqueLanguages {
+		languages = append(languages, language)
+	}
+
+	sort.Strings(languages)
+
+	return languages
 }
 
 func main() {
@@ -164,7 +194,32 @@ func main() {
 	})
 
 	http.HandleFunc("GET /recherche", func(w http.ResponseWriter, r *http.Request) {
+
 		query := strings.TrimSpace(r.URL.Query().Get("q"))
+
+		language := strings.TrimSpace(
+			r.URL.Query().Get("language"),
+		)
+
+		starsValue := r.URL.Query().Get("stars")
+
+		minStars, err := strconv.Atoi(starsValue)
+
+		if err != nil || minStars < 0 {
+			minStars = 0
+		}
+
+		status := r.URL.Query().Get("status")
+
+		if status != "active" && status != "archived" {
+			status = ""
+		}
+
+		filters := services.RepositoryFilters{
+			Language: language,
+			MinStars: minStars,
+			Status:   status,
+		}
 
 		repositories, err := services.GetCachedRepositories("OWASP")
 
@@ -185,10 +240,17 @@ func main() {
 			query,
 		)
 
+		results = services.FilterRepositories(
+			results,
+			filters,
+		)
+
 		data := SearchData{
-			Query:             query,
-			Repositories:      results,
-			TotalRepositories: len(repositories),
+			Query:              query,
+			Repositories:       results,
+			TotalRepositories:  len(repositories),
+			Filters:            filters,
+			AvailableLanguages: getAvailableLanguages(repositories),
 		}
 
 		var buffer bytes.Buffer
