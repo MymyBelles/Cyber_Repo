@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"strings"
 
 	"github.com/MymyBelles/Cyber_Repo/models"
 	"github.com/MymyBelles/Cyber_Repo/services"
@@ -18,6 +19,12 @@ type CatalogueData struct {
 type DetailData struct {
 	Repository models.Repository
 	Languages  map[string]int
+}
+
+type SearchData struct {
+	Query             string
+	Repositories      []models.Repository
+	TotalRepositories int
 }
 
 func main() {
@@ -141,6 +148,55 @@ func main() {
 
 		if err != nil {
 			log.Println("Erreur de rendu du projet :", err)
+
+			http.Error(
+				w,
+				"Erreur interne du serveur",
+				http.StatusInternalServerError,
+			)
+
+			return
+		}
+
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+
+		buffer.WriteTo(w)
+	})
+
+	http.HandleFunc("GET /recherche", func(w http.ResponseWriter, r *http.Request) {
+		query := strings.TrimSpace(r.URL.Query().Get("q"))
+
+		repositories, err := services.GetCachedRepositories("OWASP")
+
+		if err != nil {
+			log.Println("Erreur de récupération des dépôts :", err)
+
+			http.Error(
+				w,
+				"La recherche est temporairement indisponible.",
+				http.StatusServiceUnavailable,
+			)
+
+			return
+		}
+
+		results := services.SearchRepositories(
+			repositories,
+			query,
+		)
+
+		data := SearchData{
+			Query:             query,
+			Repositories:      results,
+			TotalRepositories: len(repositories),
+		}
+
+		var buffer bytes.Buffer
+
+		err = templates.ExecuteTemplate(&buffer, "search", data)
+
+		if err != nil {
+			log.Println("Erreur de rendu de la recherche :", err)
 
 			http.Error(
 				w,
