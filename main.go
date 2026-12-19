@@ -142,6 +142,7 @@ func main() {
 		log.Fatal("Erreur de chargement des templates : ", err)
 	}
 
+	// Page d'accueil
 	http.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 
 		var buffer bytes.Buffer
@@ -152,10 +153,11 @@ func main() {
 
 			log.Println("Erreur de rendu de l'accueil :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Erreur interne du serveur",
+				templates,
 				http.StatusInternalServerError,
+				"Impossible d'afficher la page d'accueil.",
 			)
 
 			return
@@ -166,6 +168,7 @@ func main() {
 		buffer.WriteTo(w)
 	})
 
+	// Page catalogue
 	http.HandleFunc("GET /catalogue", func(w http.ResponseWriter, r *http.Request) {
 
 		repositories, err := services.GetCachedRepositories("OWASP")
@@ -174,10 +177,11 @@ func main() {
 
 			log.Println("Erreur de récupération des dépôts :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Le catalogue est temporairement indisponible.",
+				templates,
 				http.StatusServiceUnavailable,
+				"Le catalogue est temporairement indisponible.",
 			)
 
 			return
@@ -211,10 +215,11 @@ func main() {
 
 			log.Println("Erreur de rendu du catalogue :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Erreur interne du serveur",
+				templates,
 				http.StatusInternalServerError,
+				"Impossible d'afficher le catalogue.",
 			)
 
 			return
@@ -225,6 +230,7 @@ func main() {
 		buffer.WriteTo(w)
 	})
 
+	// Fiche détaillée d'un projet
 	http.HandleFunc("GET /projet/{owner}/{repo}", func(w http.ResponseWriter, r *http.Request) {
 
 		owner := r.PathValue("owner")
@@ -241,19 +247,21 @@ func main() {
 			if errors.As(err, &apiError) &&
 				apiError.StatusCode == http.StatusNotFound {
 
-				http.Error(
+				renderError(
 					w,
-					"Projet introuvable.",
+					templates,
 					http.StatusNotFound,
+					"Le projet demandé est introuvable ou n'est plus disponible.",
 				)
 
 				return
 			}
 
-			http.Error(
+			renderError(
 				w,
-				"Le projet est temporairement indisponible.",
+				templates,
 				http.StatusServiceUnavailable,
+				"Le projet est temporairement indisponible.",
 			)
 
 			return
@@ -265,10 +273,11 @@ func main() {
 
 			log.Println("Erreur de récupération des langages :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Les langages du projet sont temporairement indisponibles.",
+				templates,
 				http.StatusServiceUnavailable,
+				"Les langages du projet sont temporairement indisponibles.",
 			)
 
 			return
@@ -291,10 +300,11 @@ func main() {
 
 			log.Println("Erreur de rendu du projet :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Erreur interne du serveur",
+				templates,
 				http.StatusInternalServerError,
+				"Impossible d'afficher la fiche du projet.",
 			)
 
 			return
@@ -305,6 +315,7 @@ func main() {
 		buffer.WriteTo(w)
 	})
 
+	// Page de recherche
 	http.HandleFunc("GET /recherche", func(w http.ResponseWriter, r *http.Request) {
 
 		query := strings.TrimSpace(
@@ -341,10 +352,11 @@ func main() {
 
 			log.Println("Erreur de récupération des dépôts :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"La recherche est temporairement indisponible.",
+				templates,
 				http.StatusServiceUnavailable,
+				"La recherche est temporairement indisponible.",
 			)
 
 			return
@@ -400,10 +412,11 @@ func main() {
 
 			log.Println("Erreur de rendu de la recherche :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Erreur interne du serveur",
+				templates,
 				http.StatusInternalServerError,
+				"Impossible d'afficher les résultats de recherche.",
 			)
 
 			return
@@ -414,9 +427,14 @@ func main() {
 		buffer.WriteTo(w)
 	})
 
+	// Routes des favoris
 	registerFavoritesRoutes(templates)
 
+	// Démarrage du serveur
 	log.Println("CyberRepo disponible sur http://127.0.0.1:8080")
 
-	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))
+	log.Fatal(http.ListenAndServe(
+		"127.0.0.1:8080",
+		withRouteErrors(http.DefaultServeMux, templates),
+	))
 }
