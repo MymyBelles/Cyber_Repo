@@ -1,0 +1,339 @@
+
+{{define "about"}}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos | CyberRepo</title>
+</head>
+
+<body>
+
+    {{template "header" .}}
+
+    <main class="about-page">
+
+        <section class="about-intro">
+
+            <p class="section-label">
+                PROJECT INTELLIGENCE // ABOUT
+            </p>
+
+            <h1>Derrière CyberRepo</h1>
+
+            <p>
+                CyberRepo est une bibliothèque numérique consacrée
+                aux projets open source de cybersécurité.
+                Elle a été développée dans le cadre du projet
+                individuel DataDex en Bachelor 1 informatique à Ynov.
+            </p>
+
+            <p>
+                Son objectif est de faciliter la découverte,
+                l'exploration et la consultation des projets
+                de cybersécurité de l'organisation OWASP
+                disponibles sur GitHub.
+            </p>
+
+        </section>
+
+        <section class="about-project">
+
+            <h2>Présentation du projet</h2>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+                    <h3>Formation</h3>
+                    <p>Bachelor 1 informatique — Ynov</p>
+                </article>
+
+                <article class="about-card">
+                    <h3>Projet scolaire</h3>
+                    <p>DataDex — Fetch &amp; Show</p>
+                </article>
+
+                <article class="about-card">
+                    <h3>Source des données</h3>
+                    <p>GitHub REST API — OWASP</p>
+                </article>
+
+                <article class="about-card">
+                    <h3>Technologies</h3>
+                    <p>Go, HTML et CSS</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="about-features">
+
+            <h2>Fonctionnalités principales</h2>
+
+            <div class="about-grid">
+
+                <article class="about-card">
+                    <h3>FT1 — Recherche</h3>
+                    <p>
+                        Recherche des projets par leur nom
+                        et leur description.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <h3>FT2 — Filtres cumulables</h3>
+                    <p>
+                        Filtrage par langage de programmation,
+                        nombre minimum d'étoiles et statut du projet.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <h3>FT3 — Pagination</h3>
+                    <p>
+                        Affichage personnalisable de 10, 20
+                        ou 30 projets par page.
+                    </p>
+                </article>
+
+                <article class="about-card">
+                    <h3>FT4 — Favoris persistants</h3>
+                    <p>
+                        Ajout et suppression de favoris
+                        enregistrés dans un fichier JSON
+                        commun à tous les visiteurs.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="about-faq">
+
+            <p class="section-label">
+                DEVELOPMENT EXPERIENCE // FAQ
+            </p>
+
+            <h2>Retour d'expérience</h2>
+
+            <details class="faq-item">
+
+                <summary>
+                    01 — Quelle a été votre principale difficulté
+                    et comment l'avez-vous surmontée ?
+                </summary>
+
+                <div class="faq-answer">
+
+                    <p>
+                        L'une de mes principales difficultés a été
+                        de concevoir une application web complète en Go.
+                        Faire interagir l'API GitHub, les données JSON
+                        et les pages HTML n'a pas été facile,
+                        notamment pour comprendre comment ces
+                        différents éléments communiquent entre eux.
+                    </p>
+
+                    <p>
+                        J'ai également rencontré des difficultés
+                        dans l'utilisation de Git et GitHub,
+                        particulièrement dans la gestion des branches,
+                        des Pull Requests et des fusions (Merge).
+                    </p>
+
+                    <p>
+                        Pour surmonter ces difficultés, j'ai avancé
+                        étape par étape, en développant et en testant
+                        chaque fonctionnalité avant de passer à la
+                        suivante. La pratique régulière de Git et
+                        GitHub m'a également permis de mieux comprendre
+                        leur fonctionnement et de mieux organiser
+                        mon projet.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>
+                    02 — De quelle fonctionnalité êtes-vous le plus
+                    fier et comment l'avez-vous implémentée ?
+                </summary>
+
+                <div class="faq-answer">
+
+                    <p>
+                        La fonctionnalité dont je suis le plus fier
+                        est le système de favoris. Elle permet aux
+                        utilisateurs d'ajouter et de supprimer des
+                        projets de cybersécurité dans une liste de
+                        favoris commune à tous les visiteurs.
+                    </p>
+
+                    <p>
+                        Pour l'implémenter, j'ai utilisé un fichier
+                        JSON dans lequel sont enregistrés les projets
+                        sélectionnés. J'ai créé plusieurs fonctions
+                        en Go permettant d'ajouter, de supprimer
+                        et de récupérer les favoris, tout en évitant
+                        les doublons.
+                    </p>
+
+                    <p>
+                        Ce dont je suis particulièrement fier,
+                        c'est que les favoris restent enregistrés
+                        même après l'arrêt et le redémarrage du
+                        serveur. Cette fonctionnalité m'a permis
+                        de mieux comprendre la manipulation des
+                        fichiers et la persistance des données en Go.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>
+                    03 — Qu'avez-vous appris sur les API et sur Go,
+                    et quelles ressources vous ont le plus aidé ?
+                </summary>
+
+                <div class="faq-answer">
+
+                    <p>
+                        Ce projet m'a permis de mieux comprendre
+                        le fonctionnement des API REST, notamment
+                        l'utilisation des endpoints, des requêtes HTTP
+                        et la récupération de données au format JSON.
+                        J'ai également découvert l'importance de la
+                        gestion des quotas et des erreurs lorsqu'une
+                        application dépend d'un service externe.
+                    </p>
+
+                    <p>
+                        Concernant Go, j'ai approfondi mes connaissances
+                        sur les structures, les fonctions, les packages
+                        et la manipulation des données. J'ai également
+                        appris à créer un serveur web, à utiliser
+                        les templates HTML et à réaliser des tests
+                        automatisés pour vérifier le bon fonctionnement
+                        de mes fonctionnalités.
+                    </p>
+
+                    <p>
+                        Les ressources qui m'ont aidé sont notamment
+                        Postman pour tester les endpoints de l'API
+                        GitHub, ainsi que ChatGPT pour comprendre
+                        certaines notions, être accompagné dans le
+                        développement et résoudre des difficultés
+                        techniques. Les nombreux tests et manipulations
+                        réalisés dans VS Code m'ont également permis
+                        de progresser.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <details class="faq-item">
+
+                <summary>
+                    04 — Que feriez-vous différemment
+                    si c'était à refaire ?
+                </summary>
+
+                <div class="faq-answer">
+
+                    <p>
+                        Si je devais refaire ce projet, je prendrais
+                        davantage de temps pour réfléchir à
+                        l'architecture de mon application avant
+                        de commencer le développement. Cela me
+                        permettrait de mieux organiser mes fichiers
+                        et d'anticiper les interactions entre les
+                        différentes parties du projet.
+                    </p>
+
+                    <p>
+                        J'approfondirais également mes connaissances
+                        en Go afin de mieux comprendre certaines
+                        notions techniques et de gagner en autonomie.
+                        Je chercherais aussi à mieux maîtriser Git
+                        et GitHub dès le début du projet, notamment
+                        la gestion des branches, des Pull Requests
+                        et des fusions.
+                    </p>
+
+                    <p>
+                        Enfin, je consacrerais davantage de temps
+                        à la pratique et à l'expérimentation afin
+                        de renforcer ma logique de programmation,
+                        d'améliorer ma capacité à résoudre des
+                        problèmes techniques et de gagner en
+                        autonomie dans le développement de mes
+                        futurs projets.
+                    </p>
+
+                </div>
+
+            </details>
+
+        </section>
+
+        <section class="about-resources">
+
+            <h2>Ressources et liens utiles</h2>
+
+            <ul>
+
+                <li>
+                    <a href="https://github.com/MymyBelles/Cyber_Repo"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Code source de CyberRepo
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://github.com/OWASP"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Organisation OWASP sur GitHub
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://docs.github.com/en/rest"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Documentation de GitHub REST API
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://go.dev/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Site officiel du langage Go
+                    </a>
+                </li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    {{template "footer" .}}
+
+</body>
+
+</html>
+{{end}}

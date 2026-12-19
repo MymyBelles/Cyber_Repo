@@ -430,6 +430,30 @@ func main() {
 	// Routes des favoris
 	registerFavoritesRoutes(templates)
 
+	http.HandleFunc("GET /a-propos", func(w http.ResponseWriter, r *http.Request) {
+
+		var buffer bytes.Buffer
+
+		err := templates.ExecuteTemplate(&buffer, "about", nil)
+
+		if err != nil {
+			log.Println("Erreur template about :", err)
+
+			renderError(
+				w,
+				templates,
+				http.StatusInternalServerError,
+				"Impossible d'afficher la page à propos.",
+			)
+
+			return
+		}
+
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+
+		buffer.WriteTo(w)
+	})
+
 	// Démarrage du serveur
 	log.Println("CyberRepo disponible sur http://127.0.0.1:8080")
 
