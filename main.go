@@ -414,6 +414,8 @@ func main() {
 		buffer.WriteTo(w)
 	})
 
+	registerFavoritesRoutes(templates)
+
 	log.Println("CyberRepo disponible sur http://127.0.0.1:8080")
 
 	log.Fatal(http.ListenAndServe("127.0.0.1:8080", nil))

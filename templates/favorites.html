@@ -1,0 +1,132 @@
+
+{{define "favorites"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Favoris | CyberRepo</title>
+</head>
+<body>
+
+    {{template "header" .}}
+
+    <main class="favorites-page">
+
+        <section class="favorites-intro">
+
+            <p>REPOSITORY COLLECTION</p>
+
+            <h1>Favoris</h1>
+
+            <p>
+                Retrouve les projets de cybersécurité
+                enregistrés dans la collection partagée.
+            </p>
+
+            <p>
+                Cette collection est commune à tous
+                les visiteurs de CyberRepo.
+            </p>
+
+            <p>
+                <strong>{{len .Repositories}}</strong>
+                projet(s) enregistré(s)
+            </p>
+
+            <a href="/catalogue">
+                Explorer le catalogue
+            </a>
+
+        </section>
+
+        <section class="repository-grid">
+
+            {{range .Repositories}}
+
+            <article class="repository-card">
+
+                <h2>{{.Name}}</h2>
+
+                <p>{{.FullName}}</p>
+
+                {{if .Description}}
+                    <p>{{.Description}}</p>
+                {{else}}
+                    <p>Aucune description disponible.</p>
+                {{end}}
+
+                <p>
+                    <strong>Langage :</strong>
+                    {{if .Language}}
+                        {{.Language}}
+                    {{else}}
+                        Non renseigné
+                    {{end}}
+                </p>
+
+                <p>
+                    <strong>Étoiles :</strong>
+                    {{.StargazersCount}}
+                </p>
+
+                <p>
+                    <strong>Forks :</strong>
+                    {{.ForksCount}}
+                </p>
+
+                <p>
+                    <strong>Statut :</strong>
+                    {{if .Archived}}
+                        Archivé
+                    {{else}}
+                        Non archivé
+                    {{end}}
+                </p>
+
+                <a href="/projet/{{.Owner.Login}}/{{.Name}}">
+                    Voir la fiche détaillée
+                </a>
+
+                <a href="{{.HTMLURL}}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Voir sur GitHub
+                </a>
+
+                <form action="/favoris/supprimer" method="POST">
+
+                    <input
+                        type="hidden"
+                        name="id"
+                        value="{{.ID}}"
+                    >
+
+                    <button type="submit">
+                        Retirer des favoris
+                    </button>
+
+                </form>
+
+            </article>
+
+            {{else}}
+
+                <p>Aucun favori enregistré.</p>
+
+                <p>
+                    Ajoute des projets depuis leurs fiches détaillées.
+                </p>
+
+            {{end}}
+
+        </section>
+
+    </main>
+
+    {{template "footer" .}}
+
+</body>
+</html>
+{{end}}
