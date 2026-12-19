@@ -1,4 +1,3 @@
-
 {{define "detail"}}
 <!DOCTYPE html>
 <html lang="fr">
@@ -18,7 +17,7 @@
             Retour au catalogue
         </a>
 
-        <section class="repository-intro">
+        <section class="detail-intro">
 
             <p>REPOSITORY INTELLIGENCE</p>
 
@@ -38,9 +37,11 @@
                 Consulter le projet sur GitHub
             </a>
 
+            {{template "favorite_button" .Repository}}
+
         </section>
 
-        <section class="repository-statistics">
+        <section class="detail-statistics">
 
             <h2>Statistiques du projet</h2>
 
@@ -61,7 +62,7 @@
 
         </section>
 
-        <section class="repository-information">
+        <section class="detail-information">
 
             <h2>Informations générales</h2>
 
@@ -109,13 +110,14 @@
 
         </section>
 
-        <section class="repository-languages">
+        <section class="detail-languages">
 
             <h2>Langages de programmation</h2>
 
             {{if .Languages}}
 
                 <table>
+
                     <thead>
                         <tr>
                             <th>Langage</th>
@@ -124,18 +126,23 @@
                     </thead>
 
                     <tbody>
+
                         {{range $language, $bytes := .Languages}}
-                            <tr>
-                                <td>{{$language}}</td>
-                                <td>{{$bytes}}</td>
-                            </tr>
+
+                        <tr>
+                            <td>{{$language}}</td>
+                            <td>{{$bytes}}</td>
+                        </tr>
+
                         {{end}}
+
                     </tbody>
+
                 </table>
 
             {{else}}
 
-                <p>Aucune donnée de langage disponible.</p>
+                <p>Aucun langage renseigné.</p>
 
             {{end}}
 
