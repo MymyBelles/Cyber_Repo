@@ -1,3 +1,4 @@
+
 # Fichiers macOS
 .DS_Store
 
@@ -21,3 +22,6 @@
 
 # Rapports de couverture des tests
 coverage.out
+
+# Données persistantes des favoris
+/data/favorites.json
