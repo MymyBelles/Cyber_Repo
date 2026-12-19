@@ -21,6 +21,18 @@ func registerFavoritesRoutes(templates *template.Template) {
 
 	protection := http.NewCrossOriginProtection()
 
+	// Page d'erreur personnalisée pour les requêtes interdites.
+	protection.SetDenyHandler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+
+		renderError(
+			w,
+			templates,
+			http.StatusForbidden,
+			"Cette requête a été bloquée pour des raisons de sécurité.",
+		)
+	}))
+
+	// Affichage des favoris.
 	http.HandleFunc("GET /favoris", func(w http.ResponseWriter, r *http.Request) {
 
 		favorites, err := store.List()
@@ -28,10 +40,11 @@ func registerFavoritesRoutes(templates *template.Template) {
 		if err != nil {
 			log.Println("Erreur de lecture des favoris :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Les favoris sont temporairement indisponibles.",
+				templates,
 				http.StatusInternalServerError,
+				"Les favoris sont temporairement indisponibles.",
 			)
 
 			return
@@ -52,10 +65,11 @@ func registerFavoritesRoutes(templates *template.Template) {
 		if err != nil {
 			log.Println("Erreur de rendu des favoris :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Erreur interne du serveur",
+				templates,
 				http.StatusInternalServerError,
+				"Impossible d'afficher la page des favoris.",
 			)
 
 			return
@@ -69,12 +83,20 @@ func registerFavoritesRoutes(templates *template.Template) {
 		buffer.WriteTo(w)
 	})
 
+	// Ajout d'un favori.
 	http.Handle("POST /favoris/ajouter", protection.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
 		r.Body = http.MaxBytesReader(w, r.Body, 4096)
 
 		if err := r.ParseForm(); err != nil {
-			http.Error(w, "Formulaire invalide.", http.StatusBadRequest)
+
+			renderError(
+				w,
+				templates,
+				http.StatusBadRequest,
+				"Formulaire invalide.",
+			)
+
 			return
 		}
 
@@ -85,10 +107,12 @@ func registerFavoritesRoutes(templates *template.Template) {
 		)
 
 		if err != nil || id <= 0 {
-			http.Error(
+
+			renderError(
 				w,
-				"Identifiant invalide.",
+				templates,
 				http.StatusBadRequest,
+				"Identifiant invalide.",
 			)
 
 			return
@@ -99,10 +123,11 @@ func registerFavoritesRoutes(templates *template.Template) {
 		if err != nil {
 			log.Println("Erreur de récupération des dépôts :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Le catalogue est temporairement indisponible.",
+				templates,
 				http.StatusServiceUnavailable,
+				"Le catalogue est temporairement indisponible.",
 			)
 
 			return
@@ -117,10 +142,11 @@ func registerFavoritesRoutes(templates *template.Template) {
 				if err != nil {
 					log.Println("Erreur d'ajout du favori :", err)
 
-					http.Error(
+					renderError(
 						w,
-						"Impossible d'ajouter le favori.",
+						templates,
 						http.StatusInternalServerError,
+						"Impossible d'ajouter le favori.",
 					)
 
 					return
@@ -137,19 +163,28 @@ func registerFavoritesRoutes(templates *template.Template) {
 			}
 		}
 
-		http.Error(
+		renderError(
 			w,
-			"Projet introuvable.",
+			templates,
 			http.StatusNotFound,
+			"Le projet demandé est introuvable.",
 		)
 	})))
 
+	// Suppression d'un favori.
 	http.Handle("POST /favoris/supprimer", protection.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
 		r.Body = http.MaxBytesReader(w, r.Body, 4096)
 
 		if err := r.ParseForm(); err != nil {
-			http.Error(w, "Formulaire invalide.", http.StatusBadRequest)
+
+			renderError(
+				w,
+				templates,
+				http.StatusBadRequest,
+				"Formulaire invalide.",
+			)
+
 			return
 		}
 
@@ -161,10 +196,11 @@ func registerFavoritesRoutes(templates *template.Template) {
 
 		if err != nil || id <= 0 {
 
-			http.Error(
+			renderError(
 				w,
-				"Identifiant invalide.",
+				templates,
 				http.StatusBadRequest,
+				"Identifiant invalide.",
 			)
 
 			return
@@ -175,10 +211,11 @@ func registerFavoritesRoutes(templates *template.Template) {
 		if err != nil {
 			log.Println("Erreur de suppression du favori :", err)
 
-			http.Error(
+			renderError(
 				w,
-				"Impossible de supprimer le favori.",
+				templates,
 				http.StatusInternalServerError,
+				"Impossible de supprimer le favori.",
 			)
 
 			return

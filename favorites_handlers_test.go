@@ -1,6 +1,7 @@
 package main
 
 import (
+	"html/template"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -17,7 +18,14 @@ func TestFavoritesRoutes(t *testing.T) {
 		http.DefaultServeMux = previousMux
 	})
 
-	registerFavoritesRoutes(nil)
+	// Chargement des véritables templates HTML.
+	templates, err := template.ParseGlob("templates/*.html")
+
+	if err != nil {
+		t.Fatal("Erreur de chargement des templates :", err)
+	}
+
+	registerFavoritesRoutes(templates)
 
 	routes := []string{
 		"/favoris/ajouter",
@@ -113,6 +121,7 @@ func TestFavoritesRoutes(t *testing.T) {
 					request,
 				)
 
+				// Vérification du code HTTP.
 				if response.Code != test.expected {
 
 					t.Errorf(
@@ -121,6 +130,27 @@ func TestFavoritesRoutes(t *testing.T) {
 						test.expected,
 						response.Code,
 					)
+				}
+
+				// Vérification des pages d'erreur personnalisées.
+				if test.expected == http.StatusBadRequest ||
+					test.expected == http.StatusForbidden {
+
+					contentType := response.Header().Get("Content-Type")
+
+					if !strings.HasPrefix(contentType, "text/html") {
+						t.Errorf(
+							"Réponse HTML attendue, obtenu : %s",
+							contentType,
+						)
+					}
+
+					if !strings.Contains(
+						response.Body.String(),
+						"SYSTEM STATUS // ERROR",
+					) {
+						t.Error("La page d'erreur personnalisée est absente.")
+					}
 				}
 			})
 		}
