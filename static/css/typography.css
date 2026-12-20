@@ -1,0 +1,124 @@
+/* =========================================
+   CYBERREPO — AURORA GLASS
+   Système typographique
+   ========================================= */
+
+/* 01 — Chargement des polices locales */
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("../fonts/SpaceGrotesk.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fonts/PlusJakartaSans.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/JetBrainsMono.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 800;
+    font-display: swap;
+}
+
+/* 02 — Typographie générale */
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-base);
+}
+
+/* 03 — Titres */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-heading);
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+}
+
+h3 {
+    font-size: var(--font-size-h3);
+}
+
+h4 {
+    font-size: var(--font-size-xl);
+}
+
+h5,
+h6 {
+    font-size: var(--font-size-lg);
+}
+
+/* 04 — Titre principal de l'accueil */
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, var(--font-size-hero));
+}
+
+/* 05 — Données techniques */
+
+code,
+pre,
+kbd,
+samp,
+.font-mono,
+.hero-label,
+.error-label,
+.error-code,
+.error-status {
+    font-family: var(--font-mono);
+}
+
+/* 06 — Éléments interactifs */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* 07 — Classes utilitaires */
+
+.text-small {
+    font-size: var(--font-size-sm);
+}
+
+.text-muted {
+    color: var(--color-text-muted);
+}
+
+.text-bold {
+    font-weight: var(--font-weight-bold);
+}
+
+.text-gradient {
+    background: var(--gradient-aurora);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}

@@ -1,0 +1,612 @@
+/* ==========================================
+   CYBERREPO — AURORA GLASS
+   Composants graphiques réutilisables
+   ========================================== */
+
+
+/* 01 — Cartes Aurora Glass */
+
+.feature-card,
+.repository-card,
+.glass-card {
+    position: relative;
+
+    min-width: 0;
+    padding: var(--space-lg);
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+
+    box-shadow: var(--shadow-md);
+
+    transition:
+        transform var(--transition-normal),
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.feature-card:hover,
+.repository-card:hover,
+.glass-card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--glass-border-hover);
+
+    box-shadow:
+        var(--shadow-lg),
+        var(--glow-primary);
+}
+
+
+/* 02 — Grilles de cartes */
+
+.features-grid,
+.repository-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+
+    gap: var(--space-lg);
+
+    margin-block: var(--space-lg);
+}
+
+.feature-card,
+.repository-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+}
+
+.feature-card h3,
+.repository-card h2 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+
+    overflow-wrap: anywhere;
+}
+
+.feature-card p,
+.repository-card p {
+    margin: 0;
+
+    color: var(--color-text-secondary);
+
+    overflow-wrap: anywhere;
+}
+
+.feature-card > a {
+    margin-top: auto;
+
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.feature-card > a::after {
+    content: " →";
+}
+
+.feature-card > a:hover {
+    color: var(--color-secondary);
+}
+
+
+/* 03 — Boutons principaux */
+
+.btn-primary,
+.button-primary,
+button[type="submit"] {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-sm);
+
+    min-height: 44px;
+    padding: 12px 22px;
+
+    background: var(--gradient-primary);
+
+    color: var(--color-background);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-normal),
+        filter var(--transition-normal);
+}
+
+.btn-primary:hover,
+.button-primary:hover,
+button[type="submit"]:hover {
+    color: var(--color-background);
+
+    transform: translateY(-2px);
+
+    filter: brightness(1.08);
+
+    box-shadow: var(--glow-primary);
+}
+
+.btn-primary:active,
+.button-primary:active,
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+
+/* 04 — Boutons secondaires */
+
+.btn-secondary,
+.button-secondary,
+.repository-card > a,
+.search-intro form > a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 10px 18px;
+
+    background: rgba(167, 139, 250, 0.06);
+
+    border: 1px solid var(--glass-border-hover);
+    border-radius: var(--radius-md);
+
+    color: var(--color-primary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+
+    text-decoration: none;
+    text-align: center;
+
+    transition:
+        background var(--transition-normal),
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+.btn-secondary:hover,
+.button-secondary:hover,
+.repository-card > a:hover,
+.search-intro form > a:hover {
+    background: rgba(167, 139, 250, 0.15);
+
+    border-color: var(--color-primary);
+
+    color: var(--color-text);
+
+    box-shadow: var(--glow-primary);
+}
+
+
+/* 05 — Boutons des favoris */
+
+button.favorite-button {
+    width: 100%;
+
+    background: rgba(244, 114, 182, 0.08);
+
+    color: var(--color-accent);
+
+    border: 1px solid rgba(244, 114, 182, 0.35);
+}
+
+button.favorite-button::before {
+    content: "♡";
+
+    font-size: var(--font-size-xl);
+}
+
+button.favorite-button:hover {
+    background: rgba(244, 114, 182, 0.18);
+
+    color: var(--color-accent);
+
+    border-color: var(--color-accent);
+
+    box-shadow: var(--glow-accent);
+}
+
+form[action="/favoris/supprimer"] button {
+    width: 100%;
+
+    background: rgba(251, 113, 133, 0.08);
+
+    color: var(--color-error);
+
+    border: 1px solid rgba(251, 113, 133, 0.35);
+}
+
+form[action="/favoris/supprimer"] button:hover {
+    background: rgba(251, 113, 133, 0.18);
+
+    color: var(--color-error);
+
+    border-color: var(--color-error);
+}
+
+
+/* 06 — Champs de formulaire */
+
+input:not([type="hidden"]),
+select,
+textarea {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 16px;
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+
+    color-scheme: dark;
+
+    transition:
+        border-color var(--transition-normal),
+        box-shadow var(--transition-normal);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+input:not([type="hidden"]):hover,
+select:hover,
+textarea:hover {
+    border-color: var(--glass-border-hover);
+}
+
+input:not([type="hidden"]):focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-secondary);
+
+    outline: none;
+
+    box-shadow: var(--glow-secondary);
+}
+
+label {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {
+    background: var(--color-surface);
+
+    color: var(--color-text);
+}
+
+
+/* 07 — Formulaires et filtres */
+
+.search-intro form,
+.catalogue-intro form {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+
+    margin-top: var(--space-lg);
+    padding: var(--space-lg);
+
+    background: var(--glass-background);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.catalogue-intro form {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    align-items: center;
+}
+
+.catalogue-intro select {
+    width: auto;
+    min-width: 90px;
+}
+
+.search-filters {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-md);
+
+    min-width: 0;
+
+    padding: var(--space-lg);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+}
+
+.search-filters legend {
+    padding-inline: var(--space-sm);
+
+    color: var(--color-secondary);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+}
+
+
+/* 08 — Pagination */
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: var(--space-sm);
+
+    margin-block: var(--space-lg);
+    padding: var(--space-md);
+
+    background: var(--glass-background);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+}
+
+.pagination p {
+    flex-basis: 100%;
+
+    margin: 0 0 var(--space-sm);
+
+    text-align: center;
+
+    color: var(--color-text-muted);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+}
+
+.pagination a,
+.pagination strong {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+    padding: 8px 14px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: var(--font-size-sm);
+
+    text-decoration: none;
+}
+
+.pagination a {
+    background: var(--color-surface);
+
+    color: var(--color-text-secondary);
+
+    border: 1px solid var(--glass-border);
+}
+
+.pagination a:hover {
+    color: var(--color-primary);
+
+    border-color: var(--color-primary);
+}
+
+.pagination strong {
+    background: rgba(167, 139, 250, 0.15);
+
+    color: var(--color-primary);
+
+    font-family: var(--font-mono);
+}
+
+
+/* 09 — Badges et indicateurs */
+
+.badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: var(--space-xs);
+
+    width: fit-content;
+    padding: 5px 12px;
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+}
+
+.badge-active {
+    background: rgba(74, 222, 128, 0.10);
+
+    color: var(--color-success);
+}
+
+.badge-archived {
+    background: rgba(251, 191, 36, 0.10);
+
+    color: var(--color-warning);
+}
+
+.badge-language {
+    background: rgba(34, 211, 238, 0.10);
+
+    color: var(--color-secondary);
+}
+
+
+/* 10 — Données des projets */
+
+.repository-card > p:first-of-type {
+    color: var(--color-text-muted);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+}
+
+.repository-card strong {
+    color: var(--color-text);
+}
+
+.repository-card > a:first-of-type {
+    margin-top: auto;
+}
+
+.repository-card form {
+    margin: 0;
+}
+
+
+/* 11 — Tableaux techniques */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: var(--glass-background);
+}
+
+th,
+td {
+    padding: 14px 16px;
+
+    border-bottom: 1px solid var(--glass-border);
+
+    text-align: left;
+}
+
+th {
+    color: var(--color-primary);
+
+    font-family: var(--font-heading);
+}
+
+td {
+    color: var(--color-text-secondary);
+
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+}
+
+tbody tr:hover {
+    background: var(--color-surface-hover);
+}
+
+
+/* 12 — FAQ déroulante */
+
+details {
+    margin-block: var(--space-md);
+    padding: var(--space-lg);
+
+    background: var(--glass-background);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+}
+
+summary {
+    color: var(--color-text);
+
+    font-weight: var(--font-weight-semibold);
+
+    cursor: pointer;
+}
+
+summary::marker {
+    color: var(--color-primary);
+}
+
+details[open] {
+    border-color: var(--glass-border-hover);
+}
+
+details[open] summary {
+    margin-bottom: var(--space-md);
+
+    color: var(--color-primary);
+}
+
+details p {
+    color: var(--color-text-secondary);
+}
+
+
+/* 13 — Accessibilité */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feature-card,
+    .repository-card,
+    .glass-card,
+    .btn-primary,
+    .button-primary,
+    button[type="submit"] {
+        transition: none;
+    }
+
+    .feature-card:hover,
+    .repository-card:hover,
+    .glass-card:hover,
+    .btn-primary:hover,
+    .button-primary:hover,
+    button[type="submit"]:hover {
+        transform: none;
+    }
+}
