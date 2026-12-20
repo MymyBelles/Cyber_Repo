@@ -1,0 +1,531 @@
+/* ==========================================
+   CYBERREPO — AURORA GLASS
+   Styles spécifiques aux pages
+   ========================================== */
+
+
+/* 01 — Page d'accueil */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: clamp(32px, 5vw, 72px);
+    margin-bottom: 48px;
+
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(34, 211, 238, 0.12),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(167, 139, 250, 0.16),
+            transparent 60%
+        ),
+        var(--glass-background);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+}
+
+.hero-label,
+.section-label {
+    color: #22D3EE;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 1000px;
+    margin: 20px 0;
+
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+
+    background: linear-gradient(
+        110deg,
+        #F8FAFC,
+        #C4B5FD,
+        #67E8F9
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p:not(.hero-label) {
+    max-width: 780px;
+    margin-bottom: 28px;
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.features {
+    margin-bottom: 32px;
+}
+
+.features h2 {
+    margin-bottom: 24px;
+}
+
+.feature-card:nth-child(1) {
+    border-top: 2px solid #A78BFA;
+}
+
+.feature-card:nth-child(2) {
+    border-top: 2px solid #22D3EE;
+}
+
+.feature-card:nth-child(3) {
+    border-top: 2px solid #F472B6;
+}
+
+.feature-card:nth-child(4) {
+    border-top: 2px solid #818CF8;
+}
+
+
+/* 02 — En-têtes des pages */
+
+.catalogue-intro,
+.search-intro,
+.favorites-intro,
+.about-intro,
+.detail-intro {
+    padding: clamp(24px, 4vw, 40px);
+    margin-bottom: 32px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(167, 139, 250, 0.08),
+            rgba(34, 211, 238, 0.04)
+        ),
+        var(--glass-background);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+}
+
+.catalogue-intro h1,
+.search-intro h1,
+.favorites-intro h1,
+.about-intro h1,
+.detail-intro h1 {
+    margin: 12px 0 16px;
+    overflow-wrap: anywhere;
+}
+
+.catalogue-intro p,
+.search-intro p,
+.favorites-intro p,
+.about-intro p,
+.detail-intro p {
+    line-height: 1.8;
+}
+
+
+/* 03 — Page catalogue */
+
+.catalogue-page .repository-grid {
+    margin-top: 24px;
+    margin-bottom: 32px;
+}
+
+.catalogue-page > form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 20px;
+    margin-bottom: 24px;
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+}
+
+.repository-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.repository-card h2 {
+    margin-bottom: 12px;
+}
+
+
+/* 04 — Page recherche */
+
+.search-page form:has(.search-filters) {
+    padding: clamp(20px, 3vw, 32px);
+    margin-bottom: 32px;
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+}
+
+.search-page input[type="search"],
+.search-page input[name="q"] {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.search-filters {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+
+    gap: 20px;
+    padding: 20px;
+    margin-bottom: 24px;
+
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+}
+
+.search-filters legend {
+    padding: 0 10px;
+    color: #C4B5FD;
+    font-weight: 700;
+}
+
+.search-filters label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.search-filters select,
+.search-filters input {
+    width: 100%;
+    min-width: 0;
+}
+
+.search-results {
+    margin-top: 32px;
+}
+
+.search-results h2 {
+    margin-bottom: 20px;
+}
+
+
+/* 05 — Fiche détaillée */
+
+.detail-page > a {
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.detail-intro a {
+    overflow-wrap: anywhere;
+}
+
+.detail-statistics,
+.detail-information,
+.detail-languages {
+    padding: clamp(20px, 3vw, 32px);
+    margin-bottom: 24px;
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+}
+
+.detail-statistics h2,
+.detail-information h2,
+.detail-languages h2 {
+    margin-bottom: 24px;
+}
+
+.detail-statistics strong {
+    color: #C4B5FD;
+}
+
+.detail-statistics ul,
+.detail-information ul {
+    list-style: none;
+    padding: 0;
+}
+
+.detail-statistics li,
+.detail-information li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--glass-border);
+    overflow-wrap: anywhere;
+}
+
+.detail-statistics li:last-child,
+.detail-information li:last-child {
+    border-bottom: none;
+}
+
+.detail-languages {
+    overflow-x: auto;
+}
+
+.detail-languages table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-languages th,
+.detail-languages td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.detail-languages th {
+    color: #22D3EE;
+    background: rgba(34, 211, 238, 0.05);
+}
+
+.detail-languages td:last-child {
+    font-variant-numeric: tabular-nums;
+}
+
+.detail-languages tbody tr:hover {
+    background: rgba(167, 139, 250, 0.06);
+}
+
+
+/* 06 — Page favoris */
+
+.favorites-intro {
+    border-top: 2px solid #F472B6;
+}
+
+.favorites-page .repository-grid {
+    margin-top: 24px;
+}
+
+.favorites-page form[action="/favoris/supprimer"] {
+    margin-top: 16px;
+}
+
+.favorites-page form[action="/favoris/supprimer"] button {
+    background: rgba(244, 114, 182, 0.10);
+    color: #F9A8D4;
+    border: 1px solid rgba(244, 114, 182, 0.35);
+}
+
+.favorites-page form[action="/favoris/supprimer"] button:hover {
+    background: rgba(244, 114, 182, 0.20);
+}
+
+
+/* 07 — Page à propos */
+
+.about-project,
+.about-features,
+.about-faq,
+.about-resources {
+    margin-bottom: 48px;
+}
+
+.about-page section h2 {
+    margin-bottom: 24px;
+}
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+
+    gap: 20px;
+}
+
+.about-card {
+    padding: 24px;
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+}
+
+.about-card h3 {
+    color: #C4B5FD;
+    margin-bottom: 12px;
+}
+
+.about-card p {
+    line-height: 1.8;
+}
+
+
+/* 08 — FAQ interactive sans JavaScript */
+
+.faq-item {
+    margin-bottom: 16px;
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+.faq-item summary {
+    padding: 20px 24px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.faq-item summary::marker {
+    color: #A78BFA;
+}
+
+.faq-item summary:hover {
+    background: rgba(167, 139, 250, 0.08);
+}
+
+.faq-item[open] {
+    border-color: var(--glass-border-hover);
+}
+
+.faq-item[open] summary {
+    color: #C4B5FD;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.faq-answer {
+    padding: 24px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.faq-answer p {
+    margin-bottom: 16px;
+}
+
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.about-resources {
+    padding: 28px;
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+}
+
+.about-resources li {
+    margin-bottom: 12px;
+}
+
+
+/* 09 — Pages d'erreur */
+
+.error-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+}
+
+.error-container {
+    width: 100%;
+    max-width: 800px;
+
+    padding: clamp(24px, 5vw, 56px);
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(244, 114, 182, 0.10),
+            transparent 65%
+        ),
+        var(--glass-background);
+
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+}
+
+.error-label {
+    color: #F472B6;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.error-code {
+    margin: 24px 0;
+
+    font-size: clamp(72px, 12vw, 144px);
+    font-weight: 700;
+    line-height: 1;
+
+    background: linear-gradient(
+        120deg,
+        #A78BFA,
+        #F472B6
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.error-container h1 {
+    margin-bottom: 20px;
+}
+
+.error-message {
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.error-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.error-actions .button-primary {
+    background: linear-gradient(
+        110deg,
+        #A78BFA,
+        #F472B6
+    );
+
+    color: #15182B;
+}
+
+.error-actions .button-secondary {
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border-hover);
+    color: #C4B5FD;
+}
+
+.error-status {
+    margin-top: 32px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}

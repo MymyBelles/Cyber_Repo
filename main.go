@@ -427,6 +427,15 @@ func main() {
 		buffer.WriteTo(w)
 	})
 
+	// Configuration des fichiers statiques
+	http.Handle(
+		"GET /static/",
+		http.StripPrefix(
+			"/static/",
+			http.FileServer(http.Dir("static")),
+		),
+	)
+
 	// Routes des favoris
 	registerFavoritesRoutes(templates)
 

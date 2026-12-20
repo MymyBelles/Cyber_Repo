@@ -1,0 +1,223 @@
+/* =========================================
+   CYBERREPO — AURORA GLASS
+   Structure générale et navigation
+   ========================================= */
+
+/* 01 — Structure du site */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin-inline: auto;
+
+    padding: 48px var(--container-padding) 64px;
+
+    flex: 1;
+}
+
+/* 02 — En-tête Aurora Glass */
+
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    min-height: var(--header-height);
+    padding: 16px var(--container-padding);
+
+    background: var(--glass-background);
+    border-bottom: 1px solid var(--glass-border);
+
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* 03 — Identité CyberRepo */
+
+header a {
+    text-decoration: none;
+}
+
+header a[href="/"] {
+    color: var(--color-text);
+}
+
+header a[href="/"] span {
+    color: var(--color-primary);
+}
+
+header > div > a {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+header p {
+    margin: 4px 0 0;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    color: var(--color-text-muted);
+}
+
+/* 04 — Navigation principale */
+
+header nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+header nav li {
+    margin: 0;
+}
+
+header nav a {
+    display: block;
+
+    padding: 10px 14px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        color var(--transition-normal),
+        background var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+header nav a:hover {
+    color: var(--color-secondary);
+
+    background: rgba(167, 139, 250, 0.08);
+    border-color: var(--glass-border);
+}
+
+/* 05 — Espacement des sections */
+
+main > section {
+    margin-bottom: 40px;
+}
+
+main > section:last-child {
+    margin-bottom: 0;
+}
+
+/* 06 — Introduction des pages */
+
+.catalogue-intro,
+.search-intro,
+.detail-intro,
+.favorites-intro,
+.about-intro {
+    margin-bottom: 32px;
+}
+
+/* 07 — Grille des projets */
+
+.repository-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+
+    gap: 24px;
+}
+
+/* 08 — Pied de page */
+
+body > footer {
+    padding: 32px var(--container-padding);
+
+    background: var(--glass-background);
+    border-top: 1px solid var(--glass-border);
+
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+footer p {
+    margin-bottom: 8px;
+
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+footer a {
+    color: var(--color-text-secondary);
+}
+
+footer a:hover {
+    color: var(--color-secondary);
+}
+
+footer a[href="/"] {
+    font-size: 22px;
+    font-weight: 700;
+
+    color: var(--color-primary);
+}
+
+footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    list-style: none;
+    padding: 0;
+}
+
+/* 09 — Alignement sur les petits écrans */
+
+@media (max-width: 768px) {
+
+    body > header {
+        position: relative;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    main {
+        padding: 32px 16px 48px;
+    }
+
+    header nav {
+        width: 100%;
+    }
+
+    header nav ul {
+        gap: 4px;
+    }
+
+    header nav a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    body > footer {
+        padding: 24px 16px;
+    }
+
+}

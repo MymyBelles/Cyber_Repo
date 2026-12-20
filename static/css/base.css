@@ -1,0 +1,180 @@
+/* =========================================
+   CYBERREPO — AURORA GLASS
+   Styles généraux et fond du site
+   ========================================= */
+
+/* 01 — Réinitialisation générale */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background-color: var(--color-background);
+    background-image: var(--gradient-background);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--color-text);
+
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 02 — Titres et paragraphes */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0 0 var(--space-md);
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+p {
+    margin: 0 0 var(--space-md);
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+}
+
+/* 03 — Liens */
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-secondary);
+}
+
+/* 04 — Images et médias */
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+/* 05 — Listes */
+
+ul,
+ol {
+    margin-top: 0;
+    margin-bottom: var(--space-md);
+    padding-left: var(--space-lg);
+}
+
+li {
+    margin-bottom: var(--space-xs);
+}
+
+/* 06 — Formulaires */
+
+button,
+input,
+select,
+textarea {
+    color: inherit;
+    max-width: 100%;
+}
+
+button,
+select,
+summary {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* 07 — Navigation au clavier */
+
+:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 4px;
+}
+
+/* 08 — Sélection du texte */
+
+::selection {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+/* 09 — Séparateurs */
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--glass-border);
+    margin: var(--space-xl) 0;
+}
+
+/* 10 — Barre de défilement */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-surface-hover);
+    border: 2px solid var(--color-background);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+}
+
+/* 11 — Contenu technique */
+
+pre {
+    overflow-x: auto;
+}
+
+code,
+pre {
+    color: var(--color-secondary);
+}
+
+/* 12 — Accessibilité des animations */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

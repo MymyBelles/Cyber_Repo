@@ -1,0 +1,366 @@
+
+/* ==========================================
+   CYBERREPO — AURORA GLASS
+   Responsive design
+   ========================================== */
+
+/* 01 — Protection générale */
+
+main,
+.repository-card,
+.feature-card,
+.about-card,
+.detail-information,
+.detail-languages,
+.error-container {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+.repository-grid,
+.features-grid,
+.about-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+
+/* 02 — Ordinateurs portables */
+
+@media (max-width: 1200px) {
+
+    :root {
+        --container-padding: 24px;
+    }
+
+    .repository-grid,
+    .features-grid,
+    .about-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 48px;
+    }
+
+    .site-header {
+        gap: 20px;
+    }
+}
+
+
+/* 03 — Tablettes */
+
+@media (max-width: 992px) {
+
+    .repository-grid,
+    .features-grid,
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        width: 100%;
+    }
+
+    .navigation ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .hero {
+        padding: 36px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .detail-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        flex-wrap: wrap;
+    }
+
+    .search-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        flex-wrap: wrap;
+    }
+}
+
+
+/* 04 — Petites tablettes */
+
+@media (max-width: 768px) {
+
+    :root {
+        --container-padding: 20px;
+        --header-height: 72px;
+    }
+
+    main {
+        padding-top: 24px;
+        padding-bottom: 40px;
+    }
+
+    .site-header {
+        position: relative;
+        gap: 16px;
+    }
+
+    .hero {
+        padding: 32px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    .catalogue-intro,
+    .search-intro,
+    .favorites-intro,
+    .detail-intro,
+    .about-intro {
+        padding: 24px;
+    }
+
+    .detail-information,
+    .detail-languages {
+        overflow-x: auto;
+    }
+
+    .footer-links,
+    .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .error-container {
+        padding: 32px 24px;
+    }
+
+    .error-code {
+        font-size: 88px;
+    }
+}
+
+
+/* 05 — Smartphones */
+
+@media (max-width: 576px) {
+
+    :root {
+        --container-padding: 16px;
+    }
+
+    .site-header {
+        padding: 16px;
+    }
+
+    .navigation ul {
+        justify-content: flex-start;
+        gap: 4px;
+    }
+
+    .navigation a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    main {
+        padding-top: 20px;
+        padding-bottom: 32px;
+    }
+
+    h1 {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    h3 {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-label,
+    .section-label {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .repository-grid,
+    .features-grid,
+    .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .repository-card,
+    .feature-card,
+    .about-card {
+        padding: 20px;
+    }
+
+    .catalogue-intro,
+    .search-intro,
+    .favorites-intro,
+    .detail-intro,
+    .about-intro {
+        padding: 20px;
+    }
+
+    .search-filters,
+    .detail-statistics {
+        grid-template-columns: minmax(0, 1fr);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalogue-intro form,
+    .search-intro form {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    button,
+    .btn-primary,
+    .button-primary,
+    .button-secondary,
+    .favorite-button {
+        min-height: 44px;
+    }
+
+    .hero .btn-primary,
+    .favorite-button {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .pagination,
+    .pagination-controls,
+    .pagination-links {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .pagination a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .detail-information,
+    .detail-languages {
+        padding: 20px;
+    }
+
+    .faq-item summary {
+        padding: 16px;
+    }
+
+    .faq-answer {
+        padding: 16px;
+    }
+
+    .error-container {
+        padding: 24px 16px;
+    }
+
+    .error-code {
+        font-size: 72px;
+    }
+
+    .error-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .error-actions a {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .site-footer {
+        padding: 24px 16px;
+    }
+
+    .footer-links,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+
+/* 06 — Très petits écrans */
+
+@media (max-width: 360px) {
+
+    :root {
+        --container-padding: 12px;
+    }
+
+    .hero {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .navigation a {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .error-code {
+        font-size: 60px;
+    }
+}
