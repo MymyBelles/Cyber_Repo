@@ -2,19 +2,18 @@
 <!DOCTYPE html>
 <html lang="fr">
 
-<link rel="stylesheet" href="/static/css/style.css">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{{.Repository.Name}} | CyberRepo</title>
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
 
     {{template "header" .}}
 
-    <main class="detail-page">
+    <main id="main-content" tabindex="-1" class="detail-page">
 
         <a href="/catalogue">
             Retour au catalogue
@@ -103,12 +102,12 @@
 
             <p>
                 <strong>Date de création :</strong>
-                {{.Repository.CreatedAt}}
+                {{.Repository.FormattedCreatedAt}}
             </p>
 
             <p>
                 <strong>Dernière mise à jour :</strong>
-                {{.Repository.UpdatedAt}}
+                {{.Repository.FormattedUpdatedAt}}
             </p>
 
         </section>
