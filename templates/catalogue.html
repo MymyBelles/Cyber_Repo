@@ -10,6 +10,7 @@
     <title>Catalogue | CyberRepo</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
 
     {{template "header" .}}
@@ -33,6 +34,8 @@
             </p>
 
             <form action="/catalogue" method="GET">
+
+                {{template "sort_select" .PageData}}
 
                 <label for="perPage">
                     Projets par page
@@ -119,10 +122,9 @@
                    target="_blank"
                    rel="noopener noreferrer">
                     Voir sur GitHub
-
-                    {{template "favorite_button" .}}
-
                 </a>
+
+                {{template "favorite_button" .}}
 
             </article>
 

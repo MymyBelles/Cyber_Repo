@@ -10,6 +10,7 @@
     <title>Recherche | CyberRepo</title>
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
+
 <body>
 
     {{template "header" .}}
@@ -100,6 +101,8 @@
                     </select>
 
                 </fieldset>
+
+                {{template "sort_select" .PageData}}
 
                 <label for="perPage">
                     Projets par page
