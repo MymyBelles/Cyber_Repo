@@ -293,7 +293,8 @@ select:focus,
 textarea:focus {
     border-color: var(--color-secondary);
 
-    outline: none;
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 4px;
 
     box-shadow: var(--glow-secondary);
 }
@@ -609,4 +610,34 @@ summary:focus-visible {
     button[type="submit"]:hover {
         transform: none;
     }
+}
+
+
+/* ========================================
+   ACCESSIBILITE - SKIP LINK
+   ======================================== */
+
+.skip-link {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1000;
+    padding: 12px 20px;
+    background: #22D3EE;
+    color: #080F1C;
+    font-weight: 700;
+    border-radius: 8px;
+    text-decoration: none;
+    transform: translateY(calc(-100% - 24px));
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+}
+
+#main-content {
+    scroll-margin-top: calc(var(--header-height) + 32px);
+
 }
