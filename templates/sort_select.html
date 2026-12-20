@@ -1,0 +1,47 @@
+
+{{define "sort_select"}}
+
+<label for="sort">
+    Trier par
+</label>
+
+<select id="sort" name="sort">
+
+    <option value="default"
+        {{if eq .SortMode "default"}}selected{{end}}>
+        Ordre par défaut
+    </option>
+
+    <option value="stars_desc"
+        {{if eq .SortMode "stars_desc"}}selected{{end}}>
+        Popularité décroissante
+    </option>
+
+    <option value="stars_asc"
+        {{if eq .SortMode "stars_asc"}}selected{{end}}>
+        Popularité croissante
+    </option>
+
+    <option value="name_asc"
+        {{if eq .SortMode "name_asc"}}selected{{end}}>
+        Nom A-Z
+    </option>
+
+    <option value="name_desc"
+        {{if eq .SortMode "name_desc"}}selected{{end}}>
+        Nom Z-A
+    </option>
+
+    <option value="created_desc"
+        {{if eq .SortMode "created_desc"}}selected{{end}}>
+        Création récente
+    </option>
+
+    <option value="updated_desc"
+        {{if eq .SortMode "updated_desc"}}selected{{end}}>
+        Dernière mise à jour
+    </option>
+
+</select>
+
+{{end}}

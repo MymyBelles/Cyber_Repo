@@ -18,6 +18,7 @@ import (
 type PageData struct {
 	services.PaginationResult
 
+	SortMode    string
 	FirstURL    string
 	PreviousURL string
 	NextURL     string
@@ -114,6 +115,9 @@ func buildPageData(
 
 	data := PageData{
 		PaginationResult: result,
+		SortMode: services.NormalizeSortMode(
+			parameters.Get("sort"),
+		),
 	}
 
 	if result.TotalPages > 0 {
@@ -187,19 +191,32 @@ func main() {
 			return
 		}
 
+		sortMode := services.NormalizeSortMode(
+			r.URL.Query().Get("sort"),
+		)
+
+		results := services.SortRepositories(
+			repositories,
+			sortMode,
+		)
+
 		page, perPage := getPaginationParameters(r)
 
 		pagination := services.PaginateRepositories(
-			repositories,
+			results,
 			page,
 			perPage,
 		)
+
+		parameters := url.Values{}
+
+		parameters.Set("sort", sortMode)
 
 		data := CatalogueData{
 			PageData: buildPageData(
 				pagination,
 				"/catalogue",
-				url.Values{},
+				parameters,
 			),
 		}
 
@@ -372,6 +389,15 @@ func main() {
 			filters,
 		)
 
+		sortMode := services.NormalizeSortMode(
+			r.URL.Query().Get("sort"),
+		)
+
+		results = services.SortRepositories(
+			results,
+			sortMode,
+		)
+
 		page, perPage := getPaginationParameters(r)
 
 		pagination := services.PaginateRepositories(
@@ -386,6 +412,7 @@ func main() {
 		parameters.Set("language", language)
 		parameters.Set("stars", strconv.Itoa(minStars))
 		parameters.Set("status", status)
+		parameters.Set("sort", sortMode)
 
 		data := SearchData{
 			PageData: buildPageData(
