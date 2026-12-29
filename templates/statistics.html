@@ -1,0 +1,354 @@
+
+{{define "statistics"}}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Statistiques des projets open source OWASP sur CyberRepo.">
+
+    <title>Statistiques | CyberRepo</title>
+
+    <link rel="stylesheet"
+          href="/static/css/style.css">
+</head>
+
+<body>
+
+    {{template "header" .}}
+
+    <main id="main-content"
+          tabindex="-1"
+          class="statistics-page">
+
+        <!-- Introduction -->
+
+        <section class="statistics-intro">
+
+            <p class="section-label">
+                SECURITY INTELLIGENCE / ANALYTICS
+            </p>
+
+            <h1 class="text-gradient">
+                Statistiques
+            </h1>
+
+            <p>
+                Explore les principaux indicateurs
+                de l'écosystème open source OWASP.
+            </p>
+
+            <p class="statistics-source">
+                Source : GitHub REST API
+            </p>
+
+        </section>
+
+        {{if eq .TotalRepositories 0}}
+
+        <section class="statistics-empty">
+
+            <h2>Aucun projet disponible</h2>
+
+            <p>
+                Aucune donnée statistique ne peut
+                être calculée pour le moment.
+            </p>
+
+            <a href="/catalogue" class="btn-primary">
+                Consulter le catalogue
+            </a>
+
+        </section>
+
+        {{else}}
+
+        <!-- Indicateurs principaux -->
+
+        <section class="statistics-overview"
+                 aria-labelledby="statistics-overview-title">
+
+            <h2 id="statistics-overview-title">
+                Vue d'ensemble
+            </h2>
+
+            <div class="statistics-grid">
+
+                <!-- Nombre de projets -->
+
+                <article class="statistics-card stat-cyan">
+
+                    <span class="statistics-icon"
+                          aria-hidden="true">▤</span>
+
+                    <h3>Projets référencés</h3>
+
+                    <p class="statistics-value">
+                        {{.TotalRepositories}}
+                    </p>
+
+                    <p class="statistics-description">
+                        Dépôts de la collection OWASP
+                    </p>
+
+                </article>
+
+                <!-- Nombre d'étoiles -->
+
+                <article class="statistics-card stat-gold">
+
+                    <span class="statistics-icon"
+                          aria-hidden="true">★</span>
+
+                    <h3>Total des étoiles</h3>
+
+                    <p class="statistics-value">
+                        {{.TotalStars}}
+                    </p>
+
+                    <p class="statistics-description">
+                        Étoiles cumulées sur GitHub
+                    </p>
+
+                </article>
+
+                <!-- Nombre de forks -->
+
+                <article class="statistics-card stat-purple">
+
+                    <span class="statistics-icon"
+                          aria-hidden="true">⑂</span>
+
+                    <h3>Total des forks</h3>
+
+                    <p class="statistics-value">
+                        {{.TotalForks}}
+                    </p>
+
+                    <p class="statistics-description">
+                        Copies des dépôts GitHub
+                    </p>
+
+                </article>
+
+                <!-- Issues et pull requests -->
+
+                <article class="statistics-card stat-pink">
+
+                    <span class="statistics-icon"
+                          aria-hidden="true">◎</span>
+
+                    <h3>Issues et PR ouvertes</h3>
+
+                    <p class="statistics-value">
+                        {{.TotalOpenIssues}}
+                    </p>
+
+                    <p class="statistics-description">
+                        Tickets et pull requests ouverts
+                    </p>
+
+                </article>
+
+                <!-- Projets non archivés -->
+
+                <article class="statistics-card stat-green">
+
+                    <span class="statistics-icon"
+                          aria-hidden="true">◉</span>
+
+                    <h3>Projets non archivés</h3>
+
+                    <p class="statistics-value">
+                        {{.NonArchivedRepositories}}
+                    </p>
+
+                    <p class="statistics-description">
+                        Dépôts non marqués comme archivés
+                    </p>
+
+                </article>
+
+                <!-- Projets archivés -->
+
+                <article class="statistics-card stat-purple">
+
+                    <span class="statistics-icon"
+                          aria-hidden="true">▣</span>
+
+                    <h3>Projets archivés</h3>
+
+                    <p class="statistics-value">
+                        {{.ArchivedRepositories}}
+                    </p>
+
+                    <p class="statistics-description">
+                        Dépôts archivés sur GitHub
+                    </p>
+
+                </article>
+
+                <!-- Langages distincts -->
+
+                <article class="statistics-card stat-cyan">
+
+                    <span class="statistics-icon"
+                          aria-hidden="true">&lt;/&gt;</span>
+
+                    <h3>Langages principaux</h3>
+
+                    <p class="statistics-value">
+                        {{.DistinctLanguages}}
+                    </p>
+
+                    <p class="statistics-description">
+                        Langages principaux distincts
+                    </p>
+
+                </article>
+
+                <!-- Moyenne des étoiles -->
+
+                <article class="statistics-card stat-gold">
+
+                    <span class="statistics-icon"
+                          aria-hidden="true">☆</span>
+
+                    <h3>Étoiles par projet</h3>
+
+                    <p class="statistics-value">
+                        {{printf "%.1f" .AverageStars}}
+                    </p>
+
+                    <p class="statistics-description">
+                        Moyenne sur toute la collection
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Répartition des projets -->
+
+        <section class="statistics-distribution"
+                 aria-labelledby="distribution-title">
+
+            <p class="section-label">
+                REPOSITORY STATUS
+            </p>
+
+            <h2 id="distribution-title">
+                Répartition des projets
+            </h2>
+
+            <div class="statistics-distribution-card">
+
+                <!-- Projets non archivés -->
+
+                <div class="statistics-progress-item">
+
+                    <div class="statistics-progress-header">
+
+                        <label for="non-archived-progress">
+                            Projets non archivés
+                        </label>
+
+                        <strong>
+                            {{printf "%.1f" .NonArchivedPercentage}} %
+                        </strong>
+
+                    </div>
+
+                    <progress id="non-archived-progress"
+                              class="statistics-progress progress-green"
+                              value="{{.NonArchivedPercentage}}"
+                              max="100">
+                        {{printf "%.1f" .NonArchivedPercentage}} %
+                    </progress>
+
+                    <p class="statistics-description">
+                        {{.NonArchivedRepositories}} projets
+                        sur {{.TotalRepositories}}
+                    </p>
+
+                </div>
+
+                <!-- Projets archivés -->
+
+                <div class="statistics-progress-item">
+
+                    <div class="statistics-progress-header">
+
+                        <label for="archived-progress">
+                            Projets archivés
+                        </label>
+
+                        <strong>
+                            {{printf "%.1f" .ArchivedPercentage}} %
+                        </strong>
+
+                    </div>
+
+                    <progress id="archived-progress"
+                              class="statistics-progress progress-purple"
+                              value="{{.ArchivedPercentage}}"
+                              max="100">
+                        {{printf "%.1f" .ArchivedPercentage}} %
+                    </progress>
+
+                    <p class="statistics-description">
+                        {{.ArchivedRepositories}} projets
+                        sur {{.TotalRepositories}}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Informations méthodologiques -->
+
+        <section class="statistics-methodology"
+                 aria-labelledby="methodology-title">
+
+            <h2 id="methodology-title">
+                À propos des données
+            </h2>
+
+            <p>
+                Les statistiques sont calculées côté serveur
+                en Go à partir de la collection complète
+                des dépôts OWASP récupérée via GitHub.
+            </p>
+
+            <p>
+                Les données utilisent le cache de CyberRepo
+                afin de limiter les appels à l'API.
+            </p>
+
+            <p>
+                Un projet non archivé n'est pas nécessairement
+                maintenu activement. Le nombre d'issues ouvertes
+                fourni par GitHub inclut également les pull requests.
+            </p>
+
+        </section>
+
+        {{end}}
+
+    </main>
+
+    {{template "footer" .}}
+
+</body>
+
+</html>
+{{end}}

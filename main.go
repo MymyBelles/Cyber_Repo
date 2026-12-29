@@ -454,6 +454,56 @@ func main() {
 		buffer.WriteTo(w)
 	})
 
+	// Page de statistiques
+	http.HandleFunc("GET /statistiques", func(w http.ResponseWriter, r *http.Request) {
+
+		repositories, err := services.GetCachedRepositories("OWASP")
+
+		if err != nil {
+
+			log.Println("Erreur de récupération des statistiques :", err)
+
+			renderError(
+				w,
+				templates,
+				http.StatusServiceUnavailable,
+				"Les statistiques sont temporairement indisponibles.",
+			)
+
+			return
+		}
+
+		data := services.CalculateRepositoryStatistics(
+			repositories,
+		)
+
+		var buffer bytes.Buffer
+
+		err = templates.ExecuteTemplate(
+			&buffer,
+			"statistics",
+			data,
+		)
+
+		if err != nil {
+
+			log.Println("Erreur de rendu des statistiques :", err)
+
+			renderError(
+				w,
+				templates,
+				http.StatusInternalServerError,
+				"Impossible d'afficher les statistiques.",
+			)
+
+			return
+		}
+
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+
+		buffer.WriteTo(w)
+	})
+
 	// Configuration des fichiers statiques
 	http.Handle(
 		"GET /static/",
