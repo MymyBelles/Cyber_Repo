@@ -314,6 +314,208 @@
 
         </section>
 
+
+        <!-- FT7 - Répartition des langages -->
+
+        <section class="statistics-languages"
+                 aria-labelledby="languages-title">
+
+            <p class="section-label">
+                LANGUAGE INTELLIGENCE
+            </p>
+
+            <h2 id="languages-title">
+                Répartition des langages
+            </h2>
+
+            <p class="language-introduction">
+                Les dix langages principaux les plus représentés
+                dans les dépôts open source OWASP.
+            </p>
+
+            <!-- Indicateurs des langages -->
+
+            <div class="language-summary">
+
+                <article class="language-summary-card">
+
+                    <span>Projets analysés</span>
+
+                    <strong>
+                        {{.LanguageDistribution.TotalRepositories}}
+                    </strong>
+
+                </article>
+
+                <article class="language-summary-card">
+
+                    <span>Langages distincts</span>
+
+                    <strong>
+                        {{.LanguageDistribution.DistinctLanguages}}
+                    </strong>
+
+                </article>
+
+                <article class="language-summary-card">
+
+                    <span>Langages renseignés</span>
+
+                    <strong>
+                        {{.LanguageDistribution.KnownLanguages}}
+                    </strong>
+
+                </article>
+
+            </div>
+
+            <!-- Graphique des langages -->
+
+            <div class="language-chart">
+
+                {{if .LanguageDistribution.Languages}}
+
+                <ol class="language-ranking">
+
+                    {{range .LanguageDistribution.Languages}}
+
+                    <li class="language-chart-item">
+
+                        <div class="language-chart-header">
+
+                            <span class="language-name">
+                                {{.Language}}
+                            </span>
+
+                            <div class="language-chart-values">
+
+                                <span class="language-count">
+                                    {{.Count}} projets
+                                </span>
+
+                                <strong class="language-percentage">
+                                    {{printf "%.1f" .Percentage}} %
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <meter class="language-meter"
+                               min="0"
+                               max="100"
+                               value="{{.Percentage}}"
+                               aria-label="{{.Language}}">
+                            {{printf "%.1f" .Percentage}} %
+                        </meter>
+
+                    </li>
+
+                    {{end}}
+
+                </ol>
+
+                {{else}}
+
+                <p class="language-empty">
+                    Aucun langage principal renseigné
+                    dans cette collection.
+                </p>
+
+                {{end}}
+
+                <!-- Autres langages -->
+
+                {{if .LanguageDistribution.OtherLanguages}}
+
+                <div class="language-chart-item language-other">
+
+                    <div class="language-chart-header">
+
+                        <span class="language-name">
+                            Autres langages
+                        </span>
+
+                        <div class="language-chart-values">
+
+                            <span class="language-count">
+                                {{.LanguageDistribution.OtherLanguages}} projets
+                            </span>
+
+                            <strong class="language-percentage">
+                                {{printf "%.1f" .LanguageDistribution.OtherPercentage}} %
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <meter class="language-meter"
+                           min="0"
+                           max="100"
+                           value="{{.LanguageDistribution.OtherPercentage}}"
+                           aria-label="Autres langages">
+                        {{printf "%.1f" .LanguageDistribution.OtherPercentage}} %
+                    </meter>
+
+                </div>
+
+                {{end}}
+
+                <!-- Langages non renseignés -->
+
+                {{if .LanguageDistribution.UnknownLanguages}}
+
+                <div class="language-chart-item language-unknown">
+
+                    <div class="language-chart-header">
+
+                        <span class="language-name">
+                            Non renseigné
+                        </span>
+
+                        <div class="language-chart-values">
+
+                            <span class="language-count">
+                                {{.LanguageDistribution.UnknownLanguages}} projets
+                            </span>
+
+                            <strong class="language-percentage">
+                                {{printf "%.1f" .LanguageDistribution.UnknownPercentage}} %
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <meter class="language-meter"
+                           min="0"
+                           max="100"
+                           value="{{.LanguageDistribution.UnknownPercentage}}"
+                           aria-label="Langages non renseignés">
+                        {{printf "%.1f" .LanguageDistribution.UnknownPercentage}} %
+                    </meter>
+
+                </div>
+
+                {{end}}
+
+                <!-- Méthode de calcul -->
+
+                <p class="language-chart-note">
+                    Les pourcentages sont calculés sur l'ensemble
+                    des dépôts, y compris ceux dont le langage
+                    principal n'est pas renseigné.
+                    Les valeurs affichées sont arrondies
+                    à une décimale.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
         <!-- Informations méthodologiques -->
 
         <section class="statistics-methodology"

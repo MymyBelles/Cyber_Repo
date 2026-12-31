@@ -849,3 +849,337 @@
         transform: none;
     }
 }
+
+
+/* =========================================
+   FT7 - LANGUAGE DISTRIBUTION
+   ========================================= */
+
+.statistics-languages {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.statistics-languages h2 {
+    margin: 0;
+}
+
+.language-introduction {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    max-width: 760px;
+}
+
+
+/* =========================================
+   LANGUAGE SUMMARY
+   ========================================= */
+
+.language-summary {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 200px), 1fr)
+    );
+    gap: 20px;
+}
+
+.language-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 24px;
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-top: 3px solid var(--color-secondary);
+    border-radius: 16px;
+
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.language-summary-card:nth-child(2) {
+    border-top-color: var(--color-primary);
+}
+
+.language-summary-card:nth-child(3) {
+    border-top-color: var(--color-success);
+}
+
+.language-summary-card span {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+.language-summary-card strong {
+    color: var(--color-secondary);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.language-summary-card:nth-child(2) strong {
+    color: var(--color-primary);
+}
+
+.language-summary-card:nth-child(3) strong {
+    color: var(--color-success);
+}
+
+
+/* =========================================
+   LANGUAGE CHART CONTAINER
+   ========================================= */
+
+.language-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+    padding: clamp(16px, 3vw, 32px);
+
+    background: var(--glass-background);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================
+   LANGUAGE RANKING
+   ========================================= */
+
+.language-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    counter-reset: language-rank;
+}
+
+.language-ranking > li {
+    counter-increment: language-rank;
+}
+
+.language-ranking .language-name::before {
+    content: counter(language-rank, decimal-leading-zero);
+
+    display: inline-block;
+    min-width: 28px;
+    margin-right: 10px;
+
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   LANGUAGE CHART ITEMS
+   ========================================= */
+
+.language-chart-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+
+    --language-fill: linear-gradient(
+        90deg,
+        var(--color-secondary),
+        var(--color-primary)
+    );
+
+    --language-value: var(--color-primary);
+}
+
+.language-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 8px 16px;
+}
+
+.language-name {
+    color: var(--color-text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.language-chart-values {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.language-count {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.language-percentage {
+    min-width: 64px;
+
+    color: var(--language-value);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+
+/* =========================================
+   NATIVE HTML METER
+   ========================================= */
+
+.language-meter {
+    display: block;
+
+    width: 100%;
+    height: 14px;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    background: var(--color-surface-hover);
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* Safari et Chrome */
+
+.language-meter::-webkit-meter-bar {
+    background: var(--color-surface-hover);
+    border: 0;
+    border-radius: 999px;
+    box-shadow: none;
+}
+
+.language-meter::-webkit-meter-optimum-value,
+.language-meter::-webkit-meter-suboptimum-value,
+.language-meter::-webkit-meter-even-less-good-value {
+    background: var(--language-fill);
+    border-radius: 999px;
+}
+
+/* Firefox */
+
+.language-meter::-moz-meter-bar {
+    background: var(--language-fill);
+    border-radius: 999px;
+}
+
+
+/* =========================================
+   OTHER AND UNKNOWN LANGUAGES
+   ========================================= */
+
+.language-other {
+    padding-top: 20px;
+    border-top: 1px solid var(--glass-border);
+
+    --language-fill: var(--color-accent);
+    --language-value: var(--color-accent);
+}
+
+.language-unknown {
+    padding-top: 20px;
+    border-top: 1px solid var(--glass-border);
+
+    --language-fill: var(--color-text-muted);
+    --language-value: var(--color-text-muted);
+}
+
+
+/* =========================================
+   CHART METHODOLOGY AND EMPTY STATE
+   ========================================= */
+
+.language-chart-note {
+    padding-top: 20px;
+    border-top: 1px solid var(--glass-border);
+
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.language-empty {
+    padding: 24px 12px;
+
+    color: var(--color-text-secondary);
+    text-align: center;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   RESPONSIVE LANGUAGE CHART
+   ========================================= */
+
+@media (max-width: 480px) {
+
+    .language-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .language-summary-card {
+        padding: 18px;
+    }
+
+    .language-chart {
+        padding: 16px;
+        gap: 20px;
+    }
+
+    .language-ranking {
+        gap: 20px;
+    }
+
+    .language-chart-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .language-chart-values {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .language-meter {
+        height: 12px;
+    }
+
+    .language-percentage {
+        min-width: 0;
+    }
+
+    .language-chart-note {
+        font-size: 0.8rem;
+    }
+}

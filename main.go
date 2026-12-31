@@ -43,6 +43,14 @@ type SearchData struct {
 	AvailableLanguages []string
 }
 
+// StatisticsData regroupe les statistiques générales
+// et la répartition des langages.
+type StatisticsData struct {
+	services.RepositoryStatistics
+
+	LanguageDistribution services.LanguageStatistics
+}
+
 func getAvailableLanguages(
 	repositories []models.Repository,
 ) []string {
@@ -473,9 +481,17 @@ func main() {
 			return
 		}
 
-		data := services.CalculateRepositoryStatistics(
-			repositories,
-		)
+		// Regroupement des statistiques FT6 et FT7.
+		data := StatisticsData{
+
+			RepositoryStatistics: services.CalculateRepositoryStatistics(
+				repositories,
+			),
+
+			LanguageDistribution: services.CalculateLanguageStatistics(
+				repositories,
+			),
+		}
 
 		var buffer bytes.Buffer
 
