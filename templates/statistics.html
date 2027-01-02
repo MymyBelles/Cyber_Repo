@@ -515,6 +515,137 @@
         </section>
 
 
+        <!-- FT8 : Classement des projets populaires -->
+
+        <section class="statistics-top"
+                 aria-labelledby="top-repositories-title">
+
+            <span class="section-label">
+                REPOSITORY INTELLIGENCE
+            </span>
+
+            <h2 id="top-repositories-title">
+                Top 10 des projets populaires
+            </h2>
+
+            <p class="top-repositories-introduction">
+                Découvrez les projets les plus étoilés
+                de la collection OWASP sur GitHub.
+            </p>
+
+            {{if .TopRepositories}}
+
+            <ol class="top-repositories-list">
+
+                {{range .TopRepositories}}
+
+                <li class="top-repository-item">
+
+                    <a class="top-repository-card"
+                       href="/projet/{{.Owner.Login}}/{{.Name}}">
+
+                        <!-- Rang du projet -->
+
+                        <span class="top-repository-rank rank-{{.Rank}}"
+                              aria-hidden="true">
+                            {{printf "%02d" .Rank}}
+                        </span>
+
+                        <!-- Informations du projet -->
+
+                        <div class="top-repository-information">
+
+                            <h3 class="top-repository-name">
+                                {{.Name}}
+                            </h3>
+
+                            <span class="top-repository-language">
+
+                                {{if .Language}}
+
+                                    {{.Language}}
+
+                                {{else}}
+
+                                    Langage non renseigné
+
+                                {{end}}
+
+                            </span>
+
+                            {{if .Archived}}
+
+                            <span class="top-repository-archived">
+                                Archivé
+                            </span>
+
+                            {{end}}
+
+                        </div>
+
+                        <!-- Indicateurs de popularité -->
+
+                        <div class="top-repository-metrics">
+
+                            <span class="top-repository-stars">
+
+                                <span aria-hidden="true">★</span>
+
+                                <strong>
+                                    {{.StargazersCount}}
+                                </strong>
+
+                                <span>étoiles</span>
+
+                            </span>
+
+                            <span class="top-repository-forks">
+
+                                <strong>
+                                    {{.ForksCount}}
+                                </strong>
+
+                                <span>forks</span>
+
+                            </span>
+
+                        </div>
+
+                        <!-- Accès à la fiche détaillée -->
+
+                        <span class="top-repository-arrow"
+                              aria-hidden="true">
+                            →
+                        </span>
+
+                    </a>
+
+                </li>
+
+                {{end}}
+
+            </ol>
+
+            {{else}}
+
+            <p class="top-repositories-empty">
+                Aucun projet disponible pour le classement.
+            </p>
+
+            {{end}}
+
+            <p class="top-repositories-note">
+                Le classement repose sur le nombre d'étoiles
+                GitHub, par ordre décroissant. Les projets
+                archivés sont également pris en compte.
+                La popularité ne constitue pas une garantie
+                de qualité ou de sécurité.
+            </p>
+
+        </section>
+
+
+
 
         <!-- Informations méthodologiques -->
 
