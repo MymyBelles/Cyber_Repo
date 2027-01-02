@@ -43,12 +43,13 @@ type SearchData struct {
 	AvailableLanguages []string
 }
 
-// StatisticsData regroupe les statistiques générales
-// et la répartition des langages.
+// StatisticsData regroupe les statistiques générales,
+// la répartition des langages et les projets populaires.
 type StatisticsData struct {
 	services.RepositoryStatistics
 
 	LanguageDistribution services.LanguageStatistics
+	TopRepositories      []services.RankedRepository
 }
 
 func getAvailableLanguages(
@@ -462,7 +463,6 @@ func main() {
 		buffer.WriteTo(w)
 	})
 
-	// Page de statistiques
 	http.HandleFunc("GET /statistiques", func(w http.ResponseWriter, r *http.Request) {
 
 		repositories, err := services.GetCachedRepositories("OWASP")
@@ -481,7 +481,7 @@ func main() {
 			return
 		}
 
-		// Regroupement des statistiques FT6 et FT7.
+		// Regroupement des statistiques FT6, FT7 et FT8.
 		data := StatisticsData{
 
 			RepositoryStatistics: services.CalculateRepositoryStatistics(
@@ -489,6 +489,10 @@ func main() {
 			),
 
 			LanguageDistribution: services.CalculateLanguageStatistics(
+				repositories,
+			),
+
+			TopRepositories: services.GetTopRepositories(
 				repositories,
 			),
 		}
@@ -532,6 +536,7 @@ func main() {
 	// Routes des favoris
 	registerFavoritesRoutes(templates)
 
+	// Page à propos
 	http.HandleFunc("GET /a-propos", func(w http.ResponseWriter, r *http.Request) {
 
 		var buffer bytes.Buffer
